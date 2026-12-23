@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Ruta No Encontrada | ZyrAkaTV™</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#cc1224">
+
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="ZyrAkaTV" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #070707;
+            --surface-card: #0e0e13;
+            --border-subtle: #1e1e26;
+            --text-main: #ffffff;
+            --text-muted: #a0a0aa;
+            --accent-red: #cc1224;
+            --accent-red-hover: #e61529;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .highlight {
+            color: var(--accent-red);
+        }
+
+        @keyframes heroStaggerIn {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.985);
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes gridDrift {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 54px 54px, 54px 54px; }
+        }
+
+        @keyframes crimsonShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseRadar {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(230, 21, 41, 0.78);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 8px rgba(230, 21, 41, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(230, 21, 41, 0);
+            }
+        }
+
+        @keyframes spinSlow {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes spinReverse {
+            from { transform: translate(-50%, -50%) rotate(360deg); }
+            to { transform: translate(-50%, -50%) rotate(0deg); }
+        }
+
+        @keyframes glitchShift1 {
+            0%, 92%, 100% { transform: translate(0, 0); }
+            94% { transform: translate(-4px, 2px); }
+            96% { transform: translate(3px, -2px); }
+            98% { transform: translate(-2px, -1px); }
+        }
+
+        @keyframes glitchShift2 {
+            0%, 90%, 100% { transform: translate(0, 0); }
+            93% { transform: translate(4px, -1px); }
+            97% { transform: translate(-3px, 2px); }
+        }
+
+        .scroll-progress-track {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: transparent;
+            z-index: 1001;
+            pointer-events: none;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8f0b18, var(--accent-red), #ff4d5e);
+            box-shadow: 0 0 12px rgba(230, 21, 41, 0.85);
+            transition: width 0.08s linear;
+        }
+
+        .hero-anim {
+            opacity: 0;
+            animation: heroStaggerIn 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0s) forwards;
+        }
+
+        .shimmer-text {
+            background: linear-gradient(110deg, #cc1224 15%, #ff5264 48%, #cc1224 80%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: crimsonShimmer 4.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(204, 18, 36, 0.32));
+        }
+
+        .spotlight-surface {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spotlight-surface::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                420px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+                rgba(204, 18, 36, 0.14),
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .spotlight-surface:hover::before {
+            opacity: 1;
+        }
+
+        .spotlight-surface > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-glow-sweep {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow-sweep::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.24),
+                transparent
+            );
+            transform: rotate(22deg);
+            transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .btn-glow-sweep:hover::after {
+            left: 135%;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            background-color: rgba(7, 7, 7, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-left, .nav-center, .nav-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-left { justify-content: flex-start; gap: 26px; }
+        .nav-center { justify-content: center; gap: 15px; text-decoration: none; color: #fff; }
+        .nav-right { justify-content: flex-end; gap: 20px; }
+
+        .nav-link {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ffffff;
+        }
+
+        .brand-logo { width: 40px; height: auto; }
+        .brand-text { display: flex; flex-direction: column; line-height: 1; }
+        .brand-title { font-weight: 900; font-size: 1.4rem; letter-spacing: -0.5px; }
+        .trademark { font-size: 0.6rem; font-weight: 400; }
+        .brand-subtitle { font-weight: 300; font-size: 1rem; letter-spacing: 4px; color: #ffffff; }
+
+        .social-icon {
+            color: #fff;
+            font-size: 1.45rem;
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icon:hover {
+            color: var(--accent-red);
+            transform: translateY(-3px);
+        }
+
+        .nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: rgba(20, 20, 28, 0.85);
+            border: 1px solid #262632;
+            cursor: pointer;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 0;
+            z-index: 1003;
+            transition: border-color 0.25s, background-color 0.25s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-toggle:hover,
+        .nav-toggle.is-open {
+            border-color: var(--accent-red);
+            background-color: rgba(204, 18, 36, 0.16);
+        }
+
+        .hamburger-line {
+            width: 20px;
+            height: 2px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        }
+
+        .nav-toggle.is-open .hamburger-line:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav-toggle.is-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.is-open .hamburger-line:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-nav-backdrop,
+        .mobile-nav-drawer {
+            display: none;
+        }
+
+        .error-stage {
+            position: relative;
+            flex: 1;
+            margin-top: 80px;
+            padding: 80px 24px 90px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 35%, rgba(204, 18, 36, 0.16) 0%, #0b0b10 52%, #070707 100%);
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 54px 54px;
+            mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 25%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 25%, transparent 80%);
+            animation: gridDrift 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stage-particles {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .geo-ring {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            border-radius: 50%;
+            border: 1px solid rgba(204, 18, 36, 0.16);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .ring-1 {
+            width: 440px;
+            height: 440px;
+            border-style: dashed;
+            animation: spinSlow 45s linear infinite;
+        }
+
+        .ring-2 {
+            width: 680px;
+            height: 680px;
+            border-color: rgba(255, 255, 255, 0.04);
+            animation: spinReverse 70s linear infinite;
+        }
+
+        .error-container {
+            position: relative;
+            z-index: 5;
+            max-width: 860px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(204, 18, 36, 0.15);
+            border: 1px solid rgba(204, 18, 36, 0.4);
+            color: var(--accent-red);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 4px;
+            margin-bottom: 18px;
+            box-shadow: 0 0 22px rgba(204, 18, 36, 0.16);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: var(--accent-red-hover);
+            animation: pulseRadar 2s infinite;
+        }
+
+        .glitch-code {
+            position: relative;
+            font-size: clamp(5.5rem, 18vw, 11.2rem);
+            font-weight: 900;
+            line-height: 0.92;
+            margin: 0 0 16px 0;
+            letter-spacing: -4px;
+            color: #ffffff;
+            text-shadow: 0 15px 45px rgba(204, 18, 36, 0.32);
+            user-select: none;
+        }
+
+        .glitch-code::before,
+        .glitch-code::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        .glitch-code::before {
+            color: var(--accent-red);
+            z-index: -1;
+            animation: glitchShift1 3.8s infinite linear alternate-reverse;
+        }
+
+        .glitch-code::after {
+            color: #00e5ff;
+            z-index: -2;
+            opacity: 0.35;
+            animation: glitchShift2 4.5s infinite linear alternate-reverse;
+        }
+
+        .error-title {
+            font-size: clamp(1.65rem, 3.8vw, 2.55rem);
+            font-weight: 900;
+            margin: 0 0 14px 0;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .error-desc {
+            color: var(--text-muted);
+            font-size: 1.04rem;
+            line-height: 1.68;
+            max-width: 640px;
+            margin: 0 auto 30px auto;
+        }
+
+        .error-desc strong {
+            color: #ffffff;
+        }
+
+        .terminal-box {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-red);
+            border-radius: 8px;
+            padding: 15px 20px;
+            max-width: 620px;
+            margin: 0 auto 34px auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            text-align: left;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.3s ease;
+        }
+
+        .terminal-box:hover {
+            border-color: rgba(204, 18, 36, 0.45);
+        }
+
+        .terminal-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            overflow: hidden;
+        }
+
+        .terminal-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #777;
+        }
+
+        .terminal-path {
+            font-family: monospace;
+            font-size: 0.94rem;
+            color: #ff6b7a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .copy-route-btn {
+            background-color: #14141d;
+            border: 1px solid #262634;
+            color: #ccc;
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.25s;
+        }
+
+        .copy-route-btn:hover {
+            border-color: var(--accent-red);
+            color: #fff;
+            background-color: rgba(204, 18, 36, 0.16);
+        }
+
+        .smart-suggestion {
+            display: none;
+            max-width: 620px;
+            margin: -18px auto 32px auto;
+            padding: 13px 18px;
+            background-color: rgba(204, 18, 36, 0.1);
+            border: 1px solid rgba(204, 18, 36, 0.35);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #e6e6ee;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .smart-suggestion a {
+            color: #ffffff;
+            background-color: var(--accent-red);
+            padding: 5px 13px;
+            border-radius: 5px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s;
+        }
+
+        .smart-suggestion a:hover {
+            background-color: var(--accent-red-hover);
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 52px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-red);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 28px rgba(204, 18, 36, 0.35);
+            transition: background-color 0.25s, transform 0.2s, box-shadow 0.25s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(204, 18, 36, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: var(--surface-card);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 28px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            border: 1px solid #262634;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.25s, background-color 0.25s, transform 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-red);
+            background-color: #16161f;
+            transform: translateY(-2px);
+        }
+
+        .quick-destinations {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            text-align: left;
+        }
+
+        .dest-card {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .dest-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-red);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
+        }
+
+        .dest-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 6px;
+            background-color: rgba(204, 18, 36, 0.12);
+            border: 1px solid rgba(204, 18, 36, 0.3);
+            color: var(--accent-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .dest-card h3 {
+            margin: 0 0 4px 0;
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .dest-card p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: rgba(15, 15, 22, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid #2c2c38;
+            border-left: 4px solid var(--accent-red);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+            transform: translateY(140%);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast-banner.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-banner i {
+            color: var(--accent-red);
+        }
+
+        .site-footer {
+            position: relative;
+            z-index: 2;
+            background-color: #0b0f19;
+            padding: 60px 80px 30px 80px;
+            font-size: 0.9rem;
+            border-top: 1px solid #1a1a24;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-brand-area img { width: 35px; }
+        .footer-brand-area h2 { margin: 0; font-size: 1.5rem; font-weight: 800; }
+
+        .footer-links-grid {
+            display: flex;
+            gap: 80px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-column h4 {
+            color: #fff;
+            margin: 0 0 10px 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-column a {
+            color: var(--accent-red);
+            text-decoration: none;
+            font-weight: 600;
+            transition: filter 0.3s;
+        }
+
+        .footer-column a:hover {
+            filter: brightness(1.3);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+        }
+
+        .footer-bottom .red-text { color: var(--accent-red); font-weight: 600; }
+        .footer-socials { display: flex; gap: 15px; }
+        .footer-socials a { color: #888; font-size: 1.2rem; transition: color 0.3s; }
+        .footer-socials a:hover { color: #fff; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .hero-anim {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
+        }
+
+        @media screen and (max-width: 960px) {
+            .scroll-progress-track {
+                top: 68px;
+            }
+
+            .navbar {
+                height: 68px;
+                padding: 0 18px;
+            }
+
+            .nav-left,
+            .nav-right {
+                display: none;
+            }
+
+            .nav-center {
+                flex: 0 1 auto;
+                justify-content: flex-start;
+                gap: 11px;
+            }
+
+            .brand-logo {
+                width: 34px;
+            }
+
+            .brand-title {
+                font-size: 1.2rem;
+            }
+
+            .brand-subtitle {
+                font-size: 0.84rem;
+                letter-spacing: 3px;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .mobile-nav-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.68);
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+                z-index: 998;
+            }
+
+            .mobile-nav-backdrop.is-open {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .mobile-nav-drawer {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                position: fixed;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: rgba(11, 11, 16, 0.97);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border-bottom: 1px solid rgba(204, 18, 36, 0.35);
+                padding: 18px 20px calc(22px + env(safe-area-inset-bottom)) 20px;
+                box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
+                transform: translateY(-16px);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+                z-index: 999;
+            }
+
+            .mobile-nav-drawer.is-open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .mobile-nav-links {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .mobile-nav-link {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-height: 48px;
+                padding: 12px 16px;
+                border-radius: 8px;
+                background: rgba(20, 20, 28, 0.72);
+                border: 1px solid #1e1e28;
+                color: #c8c8d4;
+                text-decoration: none;
+                font-size: 0.92rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.9px;
+                transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+            }
+
+            .mobile-nav-link span {
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .mobile-nav-link i {
+                color: var(--accent-red);
+                width: 18px;
+                text-align: center;
+            }
+
+            .mobile-nav-arrow {
+                color: #666 !important;
+                font-size: 0.75rem;
+            }
+
+            .mobile-nav-link.active,
+            .mobile-nav-link:active {
+                border-color: var(--accent-red);
+                background: rgba(204, 18, 36, 0.14);
+                color: #ffffff;
+            }
+
+            .mobile-nav-footer {
+                margin-top: 18px;
+                padding-top: 16px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .mobile-nav-socials-label {
+                font-size: 0.75rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: #888;
+            }
+
+            .mobile-nav-socials {
+                display: flex;
+                gap: 10px;
+            }
+
+            .mobile-social-btn {
+                width: 44px;
+                height: 44px;
+                border-radius: 8px;
+                background: #14141d;
+                border: 1px solid #242430;
+                color: #ffffff;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                text-decoration: none;
+                transition: border-color 0.2s, background-color 0.2s;
+            }
+
+            .mobile-social-btn:active {
+                border-color: var(--accent-red);
+                background: rgba(204, 18, 36, 0.18);
+            }
+
+            .error-stage {
+                margin-top: 68px;
+                padding: 52px 18px 64px 18px;
+            }
+
+            .status-pill {
+                font-size: 0.68rem;
+                letter-spacing: 1.3px;
+                padding: 6px 12px;
+            }
+
+            .error-desc {
+                font-size: 0.96rem;
+            }
+
+            .quick-destinations {
+                grid-template-columns: 1fr;
+            }
+
+            .terminal-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .copy-route-btn {
+                width: 100%;
+                justify-content: center;
+                min-height: 42px;
+            }
+
+            .cta-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: 12px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .toast-banner {
+                left: 16px;
+                right: 16px;
+                bottom: calc(18px + env(safe-area-inset-bottom));
+                justify-content: center;
+            }
+
+            .site-footer {
+                padding: 44px 20px calc(28px + env(safe-area-inset-bottom)) 20px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 32px;
+                margin-bottom: 36px;
+            }
+
+            .footer-links-grid {
+                width: 100%;
+                justify-content: center;
+                gap: 36px;
+                flex-wrap: wrap;
+            }
+
+            .footer-column {
+                align-items: center;
+            }
+
+            .footer-column a {
+                min-height: 36px;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .footer-socials a {
+                width: 42px;
+                height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.04);
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .footer-links-grid {
+                flex-direction: column;
+                gap: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="https://zyrisland.net" class="nav-link">Inicio</a>
+            <a href="https://zyrisland.net/blog/" class="nav-link">Blog</a>
+            <a href="https://zyrisland.net/soporte/terminos" class="nav-link">Terminos</a>
+            <a href="https://zyrisland.net/soporte/reglas" class="nav-link">Privacidad</a>
+        </div>
+        <a href="https://zyrisland.net" class="nav-center">
+            <img src="https://app.zyrisland.net/assets/icons/zyrakatv-ico.png" alt="ZyrAkaTV Logo" class="brand-logo">
+            <div class="brand-text">
+                <span class="brand-title">ZYRAKA<sup class="trademark">™</sup></span>
+                <span class="brand-subtitle">TV</span>
+            </div>
+        </a>
+        <div class="nav-right">
+            <a href="https://www.instagram.com/cynakaagl/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@zyrakatv" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener" class="social-icon" aria-label="Discord"><i class="fab fa-discord"></i></a>
+        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </nav>
+
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Menú móvil" aria-hidden="true">
+        <div class="mobile-nav-links">
+            <a href="https://zyrisland.net" class="mobile-nav-link">
+                <span><i class="fas fa-home"></i> Inicio</span>
+                <i class="fas fa-chevron-right mobile-nav-arrow"></i>
+            </a>
+            <a href="https://zyrisland.net/blog/" class="mobile-nav-link">
+                <span><i class="fas fa-newspaper"></i> Blog</span>
+                <i class="fas fa-chevron-right mobile-nav-arrow"></i>
+            </a>
+            <a href="https://zyrisland.net/soporte/terminos" class="mobile-nav-link">
+                <span><i class="fas fa-file-contract"></i> Terminos</span>
+                <i class="fas fa-chevron-right mobile-nav-arrow"></i>
+            </a>
+            <a href="https://zyrisland.net/soporte/reglas" class="mobile-nav-link">
+                <span><i class="fas fa-shield-alt"></i> Privacidad</span>
+                <i class="fas fa-chevron-right mobile-nav-arrow"></i>
+            </a>
+        </div>
+        <div class="mobile-nav-footer">
+            <span class="mobile-nav-socials-label">Comunidad Oficial</span>
+            <div class="mobile-nav-socials">
+                <a href="https://www.instagram.com/cynakaagl/" target="_blank" rel="noopener" class="mobile-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@zyrakatv" target="_blank" rel="noopener" class="mobile-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener" class="mobile-social-btn" aria-label="Discord"><i class="fab fa-discord"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="error-stage">
+        <div class="bg-grid" aria-hidden="true"></div>
+        <canvas id="stage-particles" class="stage-particles" aria-hidden="true"></canvas>
+        <div class="geo-ring ring-1" aria-hidden="true"></div>
+        <div class="geo-ring ring-2" aria-hidden="true"></div>
+
+        <div class="error-container">
+            <div class="status-pill hero-anim" style="--hero-delay: 0.05s;">
+                <span class="status-dot"></span>
+                <span>ERROR 404 • RUTA NO ENCONTRADA</span>
+            </div>
+
+            <h1 class="glitch-code hero-anim" data-text="404" style="--hero-delay: 0.14s;">404</h1>
+            <h2 class="error-title hero-anim" style="--hero-delay: 0.22s;">TE SALISTE DEL <span class="highlight shimmer-text">MAPA!</span></h2>
+            <p class="error-desc hero-anim" style="--hero-delay: 0.3s;">
+                La página que intentas visitar no existe, fue movida a otra instancia o ya no se encuentra disponible dentro de los servidores de <strong>ZyrIsland</strong>.
+            </p>
+
+            <div class="terminal-box spotlight-surface hero-anim" style="--hero-delay: 0.38s;">
+                <div class="terminal-info">
+                    <span class="terminal-label">Ruta solicitada</span>
+                    <span class="terminal-path" id="requested-path">/desconocido</span>
+                </div>
+                <button type="button" id="copy-path-btn" class="copy-route-btn">
+                    <i class="fas fa-copy"></i> Copiar ruta
+                </button>
+            </div>
+
+            <div id="smart-suggestion" class="smart-suggestion">
+                <span><i class="fas fa-compass highlight"></i> ¿Tal vez buscabas esta sección oficial?</span>
+                <a id="smart-link" href="https://zyrisland.net">Ir ahora</a>
+            </div>
+
+            <div class="cta-actions hero-anim" style="--hero-delay: 0.46s;">
+                <a href="https://zyrisland.net" class="btn-primary btn-glow-sweep">
+                    <i class="fas fa-home"></i> Volver al Inicio
+                </a>
+                <button type="button" id="go-back-btn" class="btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Página Anterior
+                </button>
+            </div>
+
+            <div class="quick-destinations hero-anim" style="--hero-delay: 0.54s;">
+                <a href="https://app.zyrisland.net" class="dest-card spotlight-surface">
+                    <div class="dest-icon"><i class="fas fa-gamepad"></i></div>
+                    <div>
+                        <h3>Portal de Eventos</h3>
+                        <p>Accede a instancias oficiales y descarga modpacks autorizados.</p>
+                    </div>
+                </a>
+
+                <a href="https://zyrisland.net/blog/" class="dest-card spotlight-surface">
+                    <div class="dest-icon"><i class="fas fa-newspaper"></i></div>
+                    <div>
+                        <h3>Blog & Devlogs</h3>
+                        <p>Lee anuncios, parches técnicos y crónicas de temporada.</p>
+                    </div>
+                </a>
+
+                <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener" class="dest-card spotlight-surface">
+                    <div class="dest-icon"><i class="fab fa-discord"></i></div>
+                    <div>
+                        <h3>Soporte en Discord</h3>
+                        <p>Reporta enlaces rotos o abre un ticket con nuestro equipo.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="toast-banner" role="status" aria-live="polite">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-msg">Ruta copiada al portapapeles</span>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand-area">
+                <img src="https://app.zyrisland.net/assets/icons/zyrakatv-ico.png" alt="Logo ZyrAkaTV">
+                <h2>ZyrAkaTV<sup style="font-size: 0.6em;">™</sup></h2>
+            </div>
+            
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <h4>STUDIO</h4>
+                    <a href="https://zyrisland.net/#estudio" target="_blank">About</a>
+                    <a href="https://zyrisland.net/#proyectos" target="_blank">Portfolio</a>
+                    <a href="https://zyrisland.net/blog/" target="_blank">Blog</a>
+                    <a href="https://app.zyrisland.net" target="_blank">Events Portal</a>
+                </div>
+                <div class="footer-column">
+                    <h4>COMMUNITY</h4>
+                    <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener">Discord ZyrIsland Club</a>
+                    <a href="https://www.youtube.com/@zyrakatv" target="_blank" rel="noopener">YouTube Oficial</a>
+                    <a href="https://www.instagram.com/cynakaagl/" target="_blank" rel="noopener">Instagram</a>
+                </div>
+                <div class="footer-column">
+                    <h4>LEGAL</h4>
+                    <a href="https://zyrisland.net/soporte/reglas" target="_blank">Privacy Policy</a>
+                    <a href="https://zyrisland.net/soporte/terminos" target="_blank">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div>ZyrAkaTV™ 2026.<span class="red-text"> Marca comercial.</span></div>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/cynakaagl/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://paypal.me/zyrakaaguilar" target="_blank" rel="noopener" aria-label="PayPal"><i class="fab fa-paypal"></i></a>
+                <a href="https://discord.gg/DVBdqXgsGu" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                <a href="https://www.youtube.com/@cynakaagl" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById("nav-toggle");
+        const mobileDrawer = document.getElementById("mobile-nav-drawer");
+        const mobileBackdrop = document.getElementById("mobile-nav-backdrop");
+
+        function setMobileMenuOpen(open) {
+            if (!navToggle || !mobileDrawer || !mobileBackdrop) return;
+            navToggle.classList.toggle("is-open", open);
+            navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+            navToggle.setAttribute("aria-label", open ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+            mobileDrawer.classList.toggle("is-open", open);
+            mobileDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+            mobileBackdrop.classList.toggle("is-open", open);
+            document.body.style.overflow = open ? "hidden" : "";
+        }
+
+        if (navToggle && mobileDrawer && mobileBackdrop) {
+            navToggle.addEventListener("click", () => {
+                const isOpen = navToggle.classList.contains("is-open");
+                setMobileMenuOpen(!isOpen);
+            });
+
+            mobileBackdrop.addEventListener("click", () => setMobileMenuOpen(false));
+
+            mobileDrawer.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => setMobileMenuOpen(false));
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && navToggle.classList.contains("is-open")) {
+                    setMobileMenuOpen(false);
+                }
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 960 && navToggle.classList.contains("is-open")) {
+                    setMobileMenuOpen(false);
+                }
+            }, { passive: true });
+        }
+
+        const scrollProgressBar = document.getElementById("scroll-progress-bar");
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+            if (scrollProgressBar) scrollProgressBar.style.width = `${pct}%`;
+        }, { passive: true });
+
+        (function initStageParticles() {
+            const canvas = document.getElementById("stage-particles");
+            if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const ctx = canvas.getContext("2d");
+            let width = canvas.width = canvas.offsetWidth;
+            let height = canvas.height = canvas.offsetHeight;
+            const mouse = { x: -9999, y: -9999 };
+
+            window.addEventListener("resize", () => {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            }, { passive: true });
+
+            window.addEventListener("mousemove", (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            }, { passive: true });
+
+            const count = Math.min(32, Math.max(12, Math.floor(width / 38)));
+            const particles = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2 + 0.7,
+                vx: (Math.random() - 0.5) * 0.28,
+                vy: -(Math.random() * 0.35 + 0.12),
+                alpha: Math.random() * 0.45 + 0.14
+            }));
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (const p of particles) {
+                    const dx = p.x - mouse.x;
+                    const dy = p.y - mouse.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 105 && dist > 0) {
+                        const force = (105 - dist) / 105;
+                        p.x += (dx / dist) * force * 1.2;
+                        p.y += (dy / dist) * force * 1.2;
+                    }
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(230, 21, 41, ${p.alpha})`;
+                    ctx.shadowBlur = 9;
+                    ctx.shadowColor = "rgba(204, 18, 36, 0.75)";
+                    ctx.fill();
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        document.querySelectorAll(".spotlight-surface").forEach((surface) => {
+            surface.addEventListener("mousemove", (e) => {
+                const rect = surface.getBoundingClientRect();
+                surface.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+                surface.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+            });
+        });
+
+        const currentPath = window.location.pathname || "/";
+        document.getElementById("requested-path").textContent = currentPath;
+
+        const lowerPath = currentPath.toLowerCase();
+        const routesMap = [
+            { keywords: ["event", "evento", "app", "launcher", "eufonia", "instancia"], label: "Portal de Eventos", url: "https://app.zyrisland.net" },
+            { keywords: ["blog", "noticia", "news", "post", "articulo", "devlog"], label: "Portal de Blogs", url: "https://zyrisland.net/blog/" },
+            { keywords: ["termino", "terminos", "condicion", "tos", "norma"], label: "Términos y Condiciones", url: "https://zyrisland.net/soporte/terminos" },
+            { keywords: ["regla", "reglas", "privacidad", "privacy", "soporte"], label: "Política de Privacidad", url: "https://zyrisland.net/soporte/reglas" },
+            { keywords: ["discord", "comunidad", "unirse", "club"], label: "Discord Oficial", url: "https://discord.gg/DVBdqXgsGu" }
+        ];
+
+        const matchedRoute = routesMap.find(r => r.keywords.some(kw => lowerPath.includes(kw)));
+        if (matchedRoute) {
+            const box = document.getElementById("smart-suggestion");
+            const link = document.getElementById("smart-link");
+            link.textContent = matchedRoute.label;
+            link.href = matchedRoute.url;
+            box.style.display = "flex";
+        }
+
+        document.getElementById("go-back-btn").addEventListener("click", () => {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "https://zyrisland.net";
+            }
+        });
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        document.getElementById("copy-path-btn").addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                showToast("Enlace roto copiado al portapapeles");
+            } catch (e) {
+                showToast("No se pudo copiar automáticamente");
+            }
+        });
+    </script>
+</body>
+</html>

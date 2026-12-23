@@ -1,0 +1,241 @@
+{
+  "config_portal": {
+    "version": "1.0.0",
+    "actualizacion": "2026-12-23T16:18:00-06:00",
+    "comunicado_global": {
+      "activo": true,
+      "etiqueta": "AVISO GENERAL • STAFF",
+      "titulo": "Preparativos de Temporada 2027",
+      "contenido_md": "## ¡Hola equipo! 👋\nEstamos afinando los detalles finales de **ZyrIsland Minigames**.\n\n- [x] Actualizar `worker.zyrisland.net` con códigos `XXXX-XXXX-XXXX`\n- [ ] Revisar los *assets* 3D antes del <t:1767225540:f> (<t:1767225540:R>)\n- [ ] Confirmar disponibilidad en el canal #coordinacion-staff\n\n> Recuerden marcar como listas las subtareas y subir capturas claras de avance.\n\n-# Comunicación confidencial interna del equipo ZyrAkaTV™ — no compartir enlaces externos sin ||autorización de Dirección||."
+    },
+    "enlaces_rapidos": [
+      {
+        "titulo": "Portal Principal",
+        "descripcion": "Portafolio público de ZyrAkaTV™",
+        "url": "https://zyrisland.net/",
+        "icono": "fas fa-globe"
+      },
+      {
+        "titulo": "Events Client",
+        "descripcion": "Instancias e invitados en vivo",
+        "url": "https://app.zyrisland.net/",
+        "icono": "fas fa-play-circle"
+      },
+      {
+        "titulo": "Discord ZyrIsland",
+        "descripcion": "Servidor oficial y coordinación",
+        "url": "https://discord.gg/DVBdqXgsGu",
+        "icono": "fab fa-discord"
+      },
+      {
+        "titulo": "Normativa & Términos",
+        "descripcion": "Políticas vigentes del estudio",
+        "url": "https://zyrisland.net/soporte/terminos",
+        "icono": "fas fa-file-contract"
+      }
+    ]
+  },
+  "empleados": [
+    {
+      "uidd": "ZYR1-2026-A001",
+      "nombre_usuario": "CynAkaAguilar",
+      "alias_discord": "@cynagl",
+      "minecraft_ign": "ZyrAkaAguilar",
+      "foto_perfil": "",
+      "banner_url": "https://app.zyrisland.net/assets/backgrounds/render_004.png",
+      "cargo_principal": "Fundadora & Lead Developer",
+      "departamento": "Dirección & Desarrollo",
+      "especialidades": ["Fundadora", "Directora de Eventos", "Lead Developer", "Productora"],
+      "estado_laboral": "Activo",
+      "fecha_ingreso": "2025-01-15",
+      "horario_disponibilidad": "Lunes a Viernes • 4:00 PM – 9:00 PM (CR)",
+      "zona_horaria": "America/Costa_Rica (UTC-6)",
+      "tipo_acuerdo": "Equipo Fundador",
+      "descripcion": "Directora creativa y desarrolladora principal de **ZyrAkaTV™**. Encargada de la arquitectura web (`zyrisland.net`), *resource packs*, sistemas de eventos y producción general.",
+      "estadisticas": {
+        "tareas_completadas_total": 48,
+        "puntualidad_pct": 99,
+        "racha_semanas": 14,
+        "xp_staff": 1820
+      },
+      "logros": [
+        { "titulo": "Arquitectura Web v3", "icono": "fas fa-code", "fecha": "2026-12" },
+        { "titulo": "Lanzamiento Portal Staff", "icono": "fas fa-shield-alt", "fecha": "2026-12" },
+        { "titulo": "Creadora de ZyrIsland", "icono": "fas fa-crown", "fecha": "2025-01" }
+      ],
+      "trabajos_pendientes": [
+        {
+          "id": "JOB-101",
+          "titulo": "Ajustes finales del HUD & títulos animados 20 FPS",
+          "categoria": "Desarrollo",
+          "prioridad": "critica",
+          "estado": "en_progreso",
+          "fecha_asignacion": "2026-12-21",
+          "fecha_limite": "2026-12-29T22:00:00-06:00",
+          "asignado_por": "Dirección General",
+          "etiquetas": ["hud", "resourcepack", "itemsadder"],
+          "contenido_md": "# Especificación Técnica\nNecesitamos pulir la secuencia animada del lobby principal con **todas las etiquetas soportadas**:\n\n### Checklist de entrega\n- [x] Extraer frames RGBA `256x256` a *20 FPS* con FFmpeg\n- [x] Limpiar fondo verde (`#00d970`) y empaquetar Unicode\n- [ ] Verificar __sincronización sonora__ en `sounds.json`\n- [ ] ~~Eliminar respaldo antiguo~~ (mantener en `/legacy` hasta confirmar)\n\n```json\n{\n  \"ui.zyr_banner\": {\n    \"sounds\": [\"zyrisland:intro_sting\"]\n  }\n}\n```\n\n>>> **Nota importante:**\nLa fecha límite cae el <t:1767067200:F> (<t:1767067200:R>).\nAvísame a @Elgangaa en #dev-logs si detectan algún *flicker*.\nContraseña de prueba de staging: ||ZYR-STAGE-2026||\n\nConsulta el [portal de instancias](https://app.zyrisland.net/) para las pruebas.\n\n![Vista previa del escenario](https://app.zyrisland.net/assets/backgrounds/render_003.png)\n-# Referencia visual capturada directamente del entorno interno.",
+          "imagenes": [
+            {
+              "url": "https://app.zyrisland.net/assets/backgrounds/render_002.png",
+              "titulo": "Concepto de iluminación y color"
+            },
+            {
+              "url": "https://app.zyrisland.net/assets/backgrounds/render_005.png",
+              "titulo": "Render general del set"
+            }
+          ]
+        },
+        {
+          "id": "JOB-102",
+          "titulo": "Publicar anuncio de betatest en Discord",
+          "categoria": "Organización",
+          "prioridad": "media",
+          "estado": "pendiente",
+          "fecha_asignacion": "2026-12-22",
+          "fecha_limite": "2027-01-03T18:00:00-06:00",
+          "asignado_por": "CynAkaAguilar",
+          "etiquetas": ["discord", "discohook", "betatest"],
+          "contenido_md": "Preparar el ***embed oficial*** en #anuncios usando la plantilla de Discohook.\n\n- Confirmar lista de *betatesters* con @AvaTheCatto\n- Incluir enlace directo a [zyrisland.net/letsplay](https://zyrisland.net/letsplay/)\n- Recordar activar el paquete de recursos al entrar\n\n> Tip: programa la publicación con 24 horas de anticipación.",
+          "imagenes": []
+        }
+      ],
+      "faltas_disciplinarias": [],
+      "notas_rrhh": [
+        {
+          "fecha": "2026-12-20",
+          "autor": "Dirección General",
+          "tipo": "reconocimiento",
+          "texto": "Excelente despliegue del sistema de perfiles de miembros y portal web responsive."
+        }
+      ]
+    },
+    {
+      "uidd": "ZYR1-2026-B002",
+      "nombre_usuario": "Elgangaa",
+      "alias_discord": "@gangathe",
+      "minecraft_ign": "Elgangaa",
+      "foto_perfil": "",
+      "banner_url": "https://app.zyrisland.net/assets/backgrounds/render_006.png",
+      "cargo_principal": "Co-Founder & Lead Builder",
+      "departamento": "Construcción & Eventos",
+      "especialidades": ["Co-Founder", "Builder", "Organizador", "Betatester"],
+      "estado_laboral": "Activo",
+      "fecha_ingreso": "2025-02-04",
+      "horario_disponibilidad": "Martes a Domingo • 5:00 PM – 9:30 PM (CR)",
+      "zona_horaria": "America/Costa_Rica (UTC-6)",
+      "tipo_acuerdo": "Equipo Fundador",
+      "descripcion": "Co-Fundador de **ZyrAkaTV™**, responsable de la __organización logística__ y construcción principal de arenas y lobbies de *ZyrIsland*.",
+      "estadisticas": {
+        "tareas_completadas_total": 31,
+        "puntualidad_pct": 94,
+        "racha_semanas": 7,
+        "xp_staff": 1240
+      },
+      "logros": [
+        { "titulo": "Arena Principal Completada", "icono": "fas fa-cubes", "fecha": "2026-11" },
+        { "titulo": "Betatester Veterano", "icono": "fas fa-bug", "fecha": "2026-08" }
+      ],
+      "trabajos_pendientes": [
+        {
+          "id": "JOB-201",
+          "titulo": "Remodelación de spawns y zona de espera",
+          "categoria": "Build",
+          "prioridad": "alta",
+          "estado": "en_progreso",
+          "fecha_asignacion": "2026-12-19",
+          "fecha_limite": "2026-12-30T20:00:00-06:00",
+          "asignado_por": "CynAkaAguilar",
+          "etiquetas": ["lobby", "worldedit", "spawn"],
+          "contenido_md": "## Requerimientos de construcción\nAmpliar el radio de la plataforma central para soportar **40 jugadores simultáneos** sin congestionar la cámara de presentación.\n\n- [x] Nivelar perímetro exterior y barreras invisibles\n- [ ] Colocar iluminación indirecta (*light blocks* nivel `12`)\n- [ ] Dejar espacio libre en el pedestal norte para los `NPC` de clasificación\n\n> Coordina los colores del suelo con @AvaTheCatto antes de texturizar los muros.\n\n-# Entrega objetivo: <t:1767146400:D>",
+          "imagenes": [
+            {
+              "url": "https://app.zyrisland.net/assets/backgrounds/render_003.png",
+              "titulo": "Referencia de escala y paleta"
+            }
+          ]
+        }
+      ],
+      "faltas_disciplinarias": [
+        {
+          "id": "FLT-001",
+          "tipo": "Nota de Seguimiento",
+          "gravedad": "baja",
+          "estado": "resuelta",
+          "puntos": 0,
+          "fecha": "2026-11-12",
+          "expira": "2026-12-12",
+          "emitido_por": "CynAkaAguilar",
+          "titulo": "Ejemplo: Entrega sin copia de respaldo previa",
+          "motivo_md": "Durante una actualización del mapa de pruebas se olvidó subir el **backup `.zip`** al repositorio antes de aplicar *WorldEdit*.\n\n- No hubo pérdida de datos\n- Se reforzó el protocolo en #normativa-staff",
+          "accion_correctiva": "Realizar backup obligatorio antes de cada sesión de construcción masiva.",
+          "evidencia_imagenes": []
+        }
+      ],
+      "notas_rrhh": [
+        {
+          "fecha": "2026-12-15",
+          "autor": "CynAkaAguilar",
+          "tipo": "info",
+          "texto": "Protocolo de backups cumplido sin incidencias durante todo diciembre."
+        }
+      ]
+    },
+    {
+      "uidd": "ZYR1-2026-C003",
+      "nombre_usuario": "AvaTheCatto",
+      "alias_discord": "@avathecat28",
+      "minecraft_ign": "AvaTheCatto",
+      "foto_perfil": "",
+      "banner_url": "https://app.zyrisland.net/assets/backgrounds/render_002.png",
+      "cargo_principal": "Lead Artist",
+      "departamento": "Arte & Identidad Visual",
+      "especialidades": ["Lead Artist", "Estética & Arte", "Betatester"],
+      "estado_laboral": "Activo",
+      "fecha_ingreso": "2025-03-10",
+      "horario_disponibilidad": "Lunes, Miércoles y Fines de Semana",
+      "zona_horaria": "America/Costa_Rica (UTC-6)",
+      "tipo_acuerdo": "Equipo Creativo",
+      "descripcion": "Artista principal del **ZyrIsland Team**. Responsable de la dirección estética, diseño visual y todo el arte del canal y servidor de Discord.",
+      "estadisticas": {
+        "tareas_completadas_total": 36,
+        "puntualidad_pct": 97,
+        "racha_semanas": 10,
+        "xp_staff": 1410
+      },
+      "logros": [
+        { "titulo": "Dirección Visual Oficial", "icono": "fas fa-palette", "fecha": "2026-10" },
+        { "titulo": "Pack de Emblemas ZyrIsland", "icono": "fas fa-star", "fecha": "2026-12" }
+      ],
+      "trabajos_pendientes": [
+        {
+          "id": "JOB-301",
+          "titulo": "Iconos 64x64 para nuevos roles y minijuegos",
+          "categoria": "Arte",
+          "prioridad": "alta",
+          "estado": "pendiente",
+          "fecha_asignacion": "2026-12-22",
+          "fecha_limite": "2027-01-02T23:59:00-06:00",
+          "asignado_por": "CynAkaAguilar",
+          "etiquetas": ["pixelart", "iconos", "ui"],
+          "contenido_md": "Diseñar el set inicial de **6 insignias** en estilo *Minecraft crisp* para los modos bloqueados de la web y el HUD.\n\n- Formato: `PNG` transparente `64x64` (y versión `256x256` para embeds)\n- Paleta base: `#cc1224`, `#070709`, `#ffffff` + acento propio de cada modo\n- Exportar **sin** compresión con pérdida\n\n-# Dudas rápidas en #arte-zyrisland con @CynAkaAguilar.",
+          "imagenes": [
+            {
+              "url": "https://app.zyrisland.net/assets/backgrounds/render_001.png",
+              "titulo": "Estilo visual y contraste objetivo"
+            }
+          ]
+        }
+      ],
+      "faltas_disciplinarias": [],
+      "notas_rrhh": [
+        {
+          "fecha": "2026-12-18",
+          "autor": "Dirección General",
+          "tipo": "reconocimiento",
+          "texto": "Los nuevos renders y paletas se ven impecables en desktop y móvil."
+        }
+      ]
+    }
+  ]
+}

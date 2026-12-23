@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#cc1224">
+    <title>Panel de Empleado | worker.zyrisland.net — ZyrAkaTV™</title>
+
+    <link rel="icon" type="image/png" href="https://zyrisland.net/favicon/favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="https://zyrisland.net/favicon/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/worker.css">
+</head>
+<body>
+    <div class="bg-stage-media" aria-hidden="true"></div>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+    <canvas id="bg-particles" class="bg-particles" aria-hidden="true"></canvas>
+    <div class="bg-radial-gradient" aria-hidden="true"></div>
+
+    <div id="state-screen" class="fullscreen-state">
+        <div class="state-card">
+            <div class="spinner-ring"></div>
+            <h1>Verificando Acceso</h1>
+            <p>Sincronizando credenciales con <code>dat-uidd.json</code>...</p>
+        </div>
+    </div>
+
+    <div id="app-shell" style="display:none;">
+        <header class="navbar">
+            <a href="dashboard.html" class="nav-brand" aria-label="ZyrAkaTV Worker Portal">
+                <img src="https://app.zyrisland.net/assets/icons/zyrakatv-ico.png" alt="Logo ZyrAkaTV">
+                <div class="brand-text-col">
+                    <span class="brand-title" style="font-size:1.18rem;">ZYRAKA<sup style="font-size:0.55em;font-weight:400;">™</sup></span>
+                    <span class="brand-subtitle" style="font-size:0.62rem;">STAFF PANEL</span>
+                </div>
+            </a>
+
+            <nav class="nav-tabs" aria-label="Secciones del panel">
+                <button type="button" class="nav-tab-btn active" data-tab="resumen">
+                    <i class="fas fa-home"></i> Resumen
+                </button>
+                <button type="button" class="nav-tab-btn" data-tab="tareas">
+                    <i class="fas fa-tasks"></i> Trabajos
+                    <span class="nav-badge-count" id="nav-tasks-count">0</span>
+                </button>
+                <button type="button" class="nav-tab-btn" data-tab="expediente">
+                    <i class="fas fa-gavel"></i> Expediente
+                </button>
+                <button type="button" class="nav-tab-btn" data-tab="equipo">
+                    <i class="fas fa-users"></i> Equipo
+                </button>
+                <button type="button" class="nav-tab-btn admin-tab" id="admin-tab-btn" data-tab="admin" style="display:none;">
+                    <i class="fas fa-terminal"></i> Admin Lab
+                </button>
+            </nav>
+
+            <div class="nav-right-controls">
+                <span class="sync-pill" id="sync-pill" title="Sincronización automática cada 2 segundos">
+                    <span class="pulse-dot-green"></span> LIVE 2S
+                </span>
+                <div class="nav-user-chip">
+                    <img id="nav-user-avatar" src="https://mc-heads.net/avatar/Steve/64" alt="Avatar">
+                    <span id="nav-user-name">Empleado</span>
+                </div>
+                <button type="button" class="btn-danger btn-sm" id="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </button>
+            </div>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú móvil" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </header>
+
+        <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+        <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+            <button type="button" class="mobile-tab-btn active" data-tab="resumen"><span><i class="fas fa-home"></i> Resumen</span><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="mobile-tab-btn" data-tab="tareas"><span><i class="fas fa-tasks"></i> Trabajos</span><span class="nav-badge-count" id="mob-tasks-count">0</span></button>
+            <button type="button" class="mobile-tab-btn" data-tab="expediente"><span><i class="fas fa-gavel"></i> Expediente</span><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="mobile-tab-btn" data-tab="equipo"><span><i class="fas fa-users"></i> Equipo & Recursos</span><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="mobile-tab-btn" id="mob-admin-tab-btn" data-tab="admin" style="display:none;"><span><i class="fas fa-terminal"></i> Admin Lab</span><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="btn-danger" id="mob-btn-logout" style="width:100%;margin-top:8px;">
+                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+        </aside>
+
+        <main class="dashboard-main">
+            <section class="tab-panel active" id="panel-resumen"></section>
+
+            <section class="tab-panel" id="panel-tareas">
+                <div class="section-toolbar">
+                    <div class="filter-pills" id="task-status-filters">
+                        <button type="button" class="filter-pill active" data-status="todos">Todos</button>
+                        <button type="button" class="filter-pill" data-status="pendiente">Pendiente</button>
+                        <button type="button" class="filter-pill" data-status="en_progreso">En Progreso</button>
+                        <button type="button" class="filter-pill" data-status="revision">En Revisión</button>
+                        <button type="button" class="filter-pill" data-status="completado">Completado</button>
+                    </div>
+                    <div class="toolbar-search-row">
+                        <select id="task-prio-filter" class="toolbar-select" aria-label="Filtrar por prioridad">
+                            <option value="todas">Todas las prioridades</option>
+                            <option value="critica">Crítica</option>
+                            <option value="alta">Alta</option>
+                            <option value="media">Media</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                        <input type="search" id="task-search-input" class="toolbar-input" placeholder="Buscar tarea o etiqueta...">
+                    </div>
+                </div>
+                <div id="tasks-container" class="tasks-list"></div>
+            </section>
+
+            <section class="tab-panel" id="panel-expediente"></section>
+
+            <section class="tab-panel" id="panel-equipo"></section>
+
+            <section class="tab-panel" id="panel-admin"></section>
+        </main>
+
+        <footer class="worker-footer">
+            ZyrAkaTV™ 2026 • Portal Interno <span class="red-text">worker.zyrisland.net</span> • Sincronización automática cada 2 segundos
+        </footer>
+    </div>
+
+    <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vista previa de imagen">
+        <div class="lightbox-inner">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar imagen"><i class="fas fa-times"></i></button>
+            <img id="lightbox-img" src="" alt="Vista previa">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <script src="js/discord-md.js"></script>
+    <script src="js/worker-auth.js"></script>
+    <script>
+        (function () {
+            const esc = ZyrMarkdown.escapeHtml;
+            const md = ZyrMarkdown.render;
+            const safeUrl = ZyrMarkdown.safeUrl;
+
+            ZyrAuth.initParticles("bg-particles");
+            ZyrAuth.bindSpotlights();
+
+            const session = ZyrAuth.getSession();
+            const state = {
+                activeTab: "resumen",
+                uiddRevealed: false,
+                taskStatus: "todos",
+                taskPriority: "todas",
+                taskQuery: "",
+                account: null,
+                employee: null,
+                allEmployees: [],
+                allAccounts: [],
+                portalConfig: {},
+                lastUiddJson: "",
+                lastManagerJson: "",
+                adminInitialized: false
+            };
+
+            const LOCAL_REVIEW_KEY = "zyr_worker_local_reviews_v1";
+            function getLocalReviews() {
+                try { return JSON.parse(localStorage.getItem(LOCAL_REVIEW_KEY) || "{}"); } catch { return {}; }
+            }
+            function toggleLocalReview(taskId) {
+                const map = getLocalReviews();
+                if (map[taskId]) delete map[taskId];
+                else map[taskId] = new Date().toISOString();
+                localStorage.setItem(LOCAL_REVIEW_KEY, JSON.stringify(map));
+                return Boolean(map[taskId]);
+            }
+
+            function avatarUrlFor(emp) {
+                const custom = safeUrl(emp?.foto_perfil);
+                if (custom) return custom;
+                const ign = (emp?.minecraft_ign || emp?.nombre_usuario || "Steve").trim();
+                return `https://mc-heads.net/avatar/${encodeURIComponent(ign)}/160`;
+            }
+
+            function showUnauthorized(title, desc) {
+                document.getElementById("app-shell").style.display = "none";
+                const scr = document.getElementById("state-screen");
+                scr.style.display = "flex";
+                scr.innerHTML = `
+                    <div class="state-card">
+                        <i class="fas fa-ban big-icon"></i>
+                        <h1>${esc(title)}</h1>
+                        <p>${esc(desc)}</p>
+                        <a href="index.html" class="btn-primary" style="width:100%;">
+                            <i class="fas fa-sign-in-alt"></i> Volver al Inicio de Sesión
+                        </a>
+                    </div>
+                `;
+            }
+
+            function logout() {
+                ZyrAuth.clearSession();
+                window.location.replace("index.html");
+            }
+
+            document.getElementById("btn-logout").addEventListener("click", logout);
+            document.getElementById("mob-btn-logout").addEventListener("click", logout);
+
+            const navToggle = document.getElementById("nav-toggle");
+            const mobileDrawer = document.getElementById("mobile-nav-drawer");
+            const mobileBackdrop = document.getElementById("mobile-nav-backdrop");
+
+            function setMobileMenu(open) {
+                navToggle.classList.toggle("is-open", open);
+                navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+                mobileDrawer.classList.toggle("is-open", open);
+                mobileDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+                mobileBackdrop.classList.toggle("is-open", open);
+            }
+            navToggle.addEventListener("click", () => setMobileMenu(!navToggle.classList.contains("is-open")));
+            mobileBackdrop.addEventListener("click", () => setMobileMenu(false));
+
+            function switchTab(tab) {
+                state.activeTab = tab;
+                document.querySelectorAll("[data-tab]").forEach((btn) => {
+                    btn.classList.toggle("active", btn.dataset.tab === tab);
+                });
+                document.querySelectorAll(".tab-panel").forEach((p) => {
+                    p.classList.toggle("active", p.id === `panel-${tab}`);
+                });
+                setMobileMenu(false);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            document.querySelectorAll("[data-tab]").forEach((btn) => {
+                btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+            });
+
+            document.getElementById("task-status-filters").addEventListener("click", (e) => {
+                const pill = e.target.closest(".filter-pill");
+                if (!pill) return;
+                document.querySelectorAll("#task-status-filters .filter-pill").forEach((p) => p.classList.remove("active"));
+                pill.classList.add("active");
+                state.taskStatus = pill.dataset.status;
+                renderTasks();
+            });
+            document.getElementById("task-prio-filter").addEventListener("change", (e) => {
+                state.taskPriority = e.target.value;
+                renderTasks();
+            });
+            document.getElementById("task-search-input").addEventListener("input", (e) => {
+                state.taskQuery = e.target.value.trim().toLowerCase();
+                renderTasks();
+            });
+
+            const lbModal = document.getElementById("lightbox-modal");
+            const lbImg = document.getElementById("lightbox-img");
+            const lbCap = document.getElementById("lightbox-caption");
+
+            function openLightbox(url, caption) {
+                const valid = safeUrl(url);
+                if (!valid) return;
+                lbImg.src = valid;
+                lbCap.textContent = caption || "";
+                lbModal.classList.add("open");
+            }
+            function closeLightbox() {
+                lbModal.classList.remove("open");
+                lbImg.src = "";
+            }
+            document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+            lbModal.addEventListener("click", (e) => { if (e.target === lbModal) closeLightbox(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+            document.addEventListener("click", (e) => {
+                const lbTrigger = e.target.closest("[data-lightbox-url]");
+                if (lbTrigger) {
+                    openLightbox(lbTrigger.dataset.lightboxUrl, lbTrigger.dataset.lightboxTitle || "");
+                    return;
+                }
+                const reviewBtn = e.target.closest("[data-toggle-review]");
+                if (reviewBtn) {
+                    const marked = toggleLocalReview(reviewBtn.dataset.toggleReview);
+                    ZyrAuth.showToast(
+                        marked ? "info" : "warning",
+                        marked ? "Marcada localmente" : "Marca retirada",
+                        marked
+                            ? "Guardado solo en este navegador. Notifica a Dirección para actualizar dat-manager.json."
+                            : "Se quitó tu marca local de revisión."
+                    );
+                    renderTasks();
+                    renderOverview();
+                }
+            });
+
+            function maskUIDD(uidd) {
+                const parts = String(uidd || "").split("-");
+                if (parts.length !== 3) return "••••-••••-••••";
+                return `${parts[0]}-••••-${parts[2]}`;
+            }
+
+            function priorityBadge(prio) {
+                const map = {
+                    critica: { label: "Crítica", cls: "badge-red", icon: "fa-fire" },
+                    alta: { label: "Alta", cls: "badge-amber", icon: "fa-arrow-up" },
+                    media: { label: "Media", cls: "badge-blue", icon: "fa-equals" },
+                    baja: { label: "Baja", cls: "badge-green", icon: "fa-arrow-down" }
+                };
+                const info = map[(prio || "media").toLowerCase()] || map.media;
+                return `<span class="badge ${info.cls}"><i class="fas ${info.icon}"></i> ${info.label}</span>`;
+            }
+
+            function statusBadge(status) {
+                const map = {
+                    pendiente: { label: "Pendiente", cls: "badge-muted" },
+                    en_progreso: { label: "En Progreso", cls: "badge-blue" },
+                    revision: { label: "En Revisión", cls: "badge-purple" },
+                    completado: { label: "Completado", cls: "badge-green" }
+                };
+                const info = map[(status || "pendiente").toLowerCase()] || map.pendiente;
+                return `<span class="badge ${info.cls}">${info.label}</span>`;
+            }
+
+            function renderOverview() {
+                const emp = state.employee;
+                const acc = state.account;
+                if (!emp) return;
+
+                const tareas = Array.isArray(emp.trabajos_pendientes) ? emp.trabajos_pendientes : [];
+                const pendientesCount = tareas.filter((t) => t.estado !== "completado").length;
+                const faltas = Array.isArray(emp.faltas_disciplinarias) ? emp.faltas_disciplinarias : [];
+                const faltasActivas = faltas.filter((f) => String(f.estado).toLowerCase() === "activa").length;
+                const stats = emp.estadisticas || {};
+                const banner = safeUrl(emp.banner_url) || "https://app.zyrisland.net/assets/backgrounds/render_004.png";
+                const aviso = state.portalConfig?.comunicado_global;
+
+                const nivelBadge =
+                    acc.nivel === "admin"
+                        ? `<span class="badge badge-purple"><i class="fas fa-crown"></i> Admin</span>`
+                        : acc.nivel === "lead"
+                            ? `<span class="badge badge-amber"><i class="fas fa-star"></i> Lead</span>`
+                            : `<span class="badge badge-blue"><i class="fas fa-user-shield"></i> Staff</span>`;
+
+                document.getElementById("panel-resumen").innerHTML = `
+                    <article class="employee-hero-card">
+                        <div class="employee-banner" style="background-image:url('${esc(banner)}');"></div>
+                        <div class="employee-hero-body">
+                            <div class="employee-identity-left">
+                                <div class="employee-avatar-box">
+                                    <img src="${esc(avatarUrlFor(emp))}" alt="${esc(emp.nombre_usuario)}" onerror="this.onerror=null;this.src='https://mc-heads.net/avatar/Steve/160';">
+                                </div>
+                                <div class="employee-name-col">
+                                    <h1>${esc(emp.nombre_usuario)} ${nivelBadge}</h1>
+                                    <div class="employee-meta-line">
+                                        <span><i class="fas fa-briefcase highlight"></i> ${esc(emp.cargo_principal || "Equipo ZyrIsland")}</span>
+                                        ${emp.alias_discord ? `<span class="badge badge-discord"><i class="fab fa-discord"></i> ${esc(emp.alias_discord)}</span>` : ""}
+                                        <span class="badge badge-green"><span class="pulse-dot-green" style="width:6px;height:6px;"></span> ${esc(emp.estado_laboral || "Activo")}</span>
+                                    </div>
+                                    <div class="task-badges-row">
+                                        ${(emp.especialidades || []).map((r) => `<span class="badge badge-red">${esc(r)}</span>`).join("")}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="uidd-vault-box">
+                                <span style="font-size:0.68rem;font-weight:800;letter-spacing:1px;color:#8e8ea4;text-transform:uppercase;">Código de Empleado</span>
+                                <div class="uidd-pill">
+                                    <span id="hero-uidd-text">${esc(state.uiddRevealed ? emp.uidd : maskUIDD(emp.uidd))}</span>
+                                    <button type="button" id="btn-toggle-uidd" title="Mostrar u ocultar código"><i class="fas ${state.uiddRevealed ? "fa-eye-slash" : "fa-eye"}"></i></button>
+                                    <button type="button" id="btn-copy-uidd" title="Copiar código"><i class="fas fa-copy"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card spotlight-surface">
+                            <div class="kpi-icon"><i class="fas fa-tasks"></i></div>
+                            <div class="kpi-info"><strong>${pendientesCount}</strong><span>Trabajos Activos</span></div>
+                        </div>
+                        <div class="kpi-card spotlight-surface">
+                            <div class="kpi-icon green"><i class="fas fa-check-double"></i></div>
+                            <div class="kpi-info"><strong>${Number(stats.tareas_completadas_total || 0)}</strong><span>Entregas Totales</span></div>
+                        </div>
+                        <div class="kpi-card spotlight-surface">
+                            <div class="kpi-icon amber"><i class="fas fa-shield-alt"></i></div>
+                            <div class="kpi-info"><strong>${faltasActivas}</strong><span>Faltas Activas</span></div>
+                        </div>
+                        <div class="kpi-card spotlight-surface">
+                            <div class="kpi-icon purple"><i class="fas fa-bolt"></i></div>
+                            <div class="kpi-info"><strong>${Number(stats.puntualidad_pct ?? 100)}%</strong><span>Puntualidad</span></div>
+                        </div>
+                    </div>
+
+                    ${aviso && aviso.activo ? `
+                    <article class="panel-card announcement-card">
+                        <div class="panel-card-header">
+                            <h2><i class="fas fa-bullhorn"></i> ${esc(aviso.titulo || "Comunicado Oficial")}</h2>
+                            <span class="badge badge-red">${esc(aviso.etiqueta || "STAFF")}</span>
+                        </div>
+                        <div class="discord-md">${md(aviso.contenido_md || "")}</div>
+                    </article>` : ""}
+
+                    <div class="overview-grid">
+                        <div>
+                            <article class="panel-card">
+                                <div class="panel-card-header">
+                                    <h3><i class="fas fa-user-circle"></i> Perfil y Descripción</h3>
+                                </div>
+                                <div class="discord-md">${md(emp.descripcion || "Integrante oficial de ZyrIsland.")}</div>
+                            </article>
+
+                            <article class="panel-card">
+                                <div class="panel-card-header">
+                                    <h3><i class="fas fa-comment-dots"></i> Notas de Coordinación</h3>
+                                </div>
+                                ${(emp.notas_rrhh || []).length > 0
+                                    ? emp.notas_rrhh.map((n) => `
+                                        <div class="note-item ${esc(n.tipo || "")}">
+                                            <div class="note-item-meta">
+                                                <span><i class="fas fa-user-tie"></i> ${esc(n.autor || "Dirección")}</span>
+                                                <span>${esc(n.fecha || "")}</span>
+                                            </div>
+                                            <p>${esc(n.texto || "")}</p>
+                                        </div>`).join("")
+                                    : `<p style="color:var(--text-muted);font-size:0.86rem;margin:0;">Sin notas recientes registradas.</p>`}
+                            </article>
+                        </div>
+
+                        <div>
+                            <article class="panel-card">
+                                <div class="panel-card-header">
+                                    <h3><i class="fas fa-id-card-alt"></i> Ficha Laboral</h3>
+                                </div>
+                                <div class="info-kv-list">
+                                    <div class="info-kv-row"><span>Departamento</span><strong>${esc(emp.departamento || "General")}</strong></div>
+                                    <div class="info-kv-row"><span>Tipo de Acuerdo</span><strong>${esc(emp.tipo_acuerdo || "Staff")}</strong></div>
+                                    <div class="info-kv-row"><span>Fecha de Ingreso</span><strong class="mono">${esc(emp.fecha_ingreso || "—")}</strong></div>
+                                    <div class="info-kv-row"><span>Disponibilidad</span><strong>${esc(emp.horario_disponibilidad || "Flexible")}</strong></div>
+                                    <div class="info-kv-row"><span>Zona Horaria</span><strong>${esc(emp.zona_horaria || "UTC-6")}</strong></div>
+                                    <div class="info-kv-row"><span>Racha Activa</span><strong>${Number(stats.racha_semanas || 0)} semanas</strong></div>
+                                    <div class="info-kv-row"><span>XP Staff</span><strong class="highlight">${Number(stats.xp_staff || 0)} XP</strong></div>
+                                </div>
+                            </article>
+
+                            <article class="panel-card">
+                                <div class="panel-card-header">
+                                    <h3><i class="fas fa-trophy"></i> Logros & Hitos</h3>
+                                </div>
+                                <div class="achievements-grid">
+                                    ${(emp.logros || []).length > 0
+                                        ? emp.logros.map((l) => `
+                                            <div class="achievement-chip">
+                                                <i class="${esc(l.icono || "fas fa-award")}"></i>
+                                                <span>${esc(l.titulo)} <small>${esc(l.fecha || "")}</small></span>
+                                            </div>`).join("")
+                                        : `<span style="color:var(--text-muted);font-size:0.84rem;">Aún no hay logros registrados.</span>`}
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById("btn-toggle-uidd").addEventListener("click", () => {
+                    state.uiddRevealed = !state.uiddRevealed;
+                    renderOverview();
+                });
+                document.getElementById("btn-copy-uidd").addEventListener("click", () => {
+                    navigator.clipboard?.writeText(emp.uidd).then(() => {
+                        ZyrAuth.showToast("success", "Código copiado", "Tu UIDD se copió al portapapeles.");
+                    });
+                });
+            }
+
+            function renderTasks() {
+                const emp = state.employee;
+                const container = document.getElementById("tasks-container");
+                if (!emp) return;
+
+                const all = Array.isArray(emp.trabajos_pendientes) ? emp.trabajos_pendientes : [];
+                const activeCount = all.filter((t) => t.estado !== "completado").length;
+                document.getElementById("nav-tasks-count").textContent = activeCount;
+                document.getElementById("mob-tasks-count").textContent = activeCount;
+
+                const localReviews = getLocalReviews();
+                const filtered = all.filter((t) => {
+                    if (state.taskStatus !== "todos" && String(t.estado).toLowerCase() !== state.taskStatus) return false;
+                    if (state.taskPriority !== "todas" && String(t.prioridad).toLowerCase() !== state.taskPriority) return false;
+                    if (state.taskQuery) {
+                        const hay = `${t.id} ${t.titulo} ${t.categoria} ${(t.etiquetas || []).join(" ")} ${t.contenido_md}`.toLowerCase();
+                        if (!hay.includes(state.taskQuery)) return false;
+                    }
+                    return true;
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `
+                        <div class="panel-card" style="text-align:center;padding:44px 20px;">
+                            <i class="fas fa-clipboard-check" style="font-size:2.4rem;color:var(--accent-green);margin-bottom:10px;"></i>
+                            <h3 style="margin:0 0 6px 0;">Sin trabajos con este filtro</h3>
+                            <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">No hay tareas que coincidan con tu búsqueda o filtro actual.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = filtered.map((t) => {
+                    const imgs = Array.isArray(t.imagenes) ? t.imagenes : [];
+                    const deadlineStr = t.fecha_limite
+                        ? new Date(t.fecha_limite).toLocaleString("es-CR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
+                        : "Sin fecha límite";
+                    const markedLocal = Boolean(localReviews[t.id]);
+
+                    return `
+                        <article class="task-card prio-${esc((t.prioridad || "media").toLowerCase())}">
+                            <div class="task-header-top">
+                                <div>
+                                    <span class="task-id-label">${esc(t.id || "JOB")} • ${esc(t.categoria || "General")}</span>
+                                    <h3 class="task-title">${esc(t.titulo || "Tarea sin título")}</h3>
+                                </div>
+                                <div class="task-badges-row">
+                                    ${priorityBadge(t.prioridad)}
+                                    ${statusBadge(t.estado)}
+                                    ${markedLocal ? `<span class="badge badge-purple"><i class="fas fa-check"></i> Marcada local</span>` : ""}
+                                </div>
+                            </div>
+
+                            <div class="task-meta-strip">
+                                <span><i class="fas fa-user-edit"></i> Asignado por: <strong>${esc(t.asignado_por || "Dirección")}</strong></span>
+                                <span><i class="fas fa-calendar-plus"></i> Asignado: <strong>${esc(t.fecha_asignacion || "—")}</strong></span>
+                                <span><i class="fas fa-hourglass-half"></i> Fecha límite: <strong>${esc(deadlineStr)}</strong></span>
+                            </div>
+
+                            <div class="discord-md">${md(t.contenido_md || "")}</div>
+
+                            ${imgs.length > 0 ? `
+                                <div class="task-gallery-grid">
+                                    ${imgs.map((img) => {
+                                        const u = safeUrl(img.url);
+                                        if (!u) return "";
+                                        return `
+                                            <button type="button" class="task-gallery-item" data-lightbox-url="${esc(u)}" data-lightbox-title="${esc(img.titulo || t.titulo)}">
+                                                <img src="${esc(u)}" alt="${esc(img.titulo || "Adjunto")}" loading="lazy">
+                                                ${img.titulo ? `<span class="task-gallery-caption">${esc(img.titulo)}</span>` : ""}
+                                            </button>
+                                        `;
+                                    }).join("")}
+                                </div>` : ""}
+
+                            <div class="task-footer">
+                                <div class="task-tags-row">
+                                    ${(t.etiquetas || []).map((tag) => `<span class="tag-chip">#${esc(String(tag).replace(/^#/, ""))}</span>`).join("")}
+                                </div>
+                                ${t.estado !== "completado" ? `
+                                    <button type="button" class="btn-secondary btn-sm" data-toggle-review="${esc(t.id)}">
+                                        <i class="fas ${markedLocal ? "fa-undo" : "fa-paper-plane"}"></i>
+                                        ${markedLocal ? "Quitar marca local" : "Marcar lista (local)"}
+                                    </button>` : ""}
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            function renderExpediente() {
+                const emp = state.employee;
+                if (!emp) return;
+                const faltas = Array.isArray(emp.faltas_disciplinarias) ? emp.faltas_disciplinarias : [];
+                const activas = faltas.filter((f) => String(f.estado).toLowerCase() === "activa");
+                const puntosActivos = activas.reduce((acc, f) => acc + Number(f.puntos || 0), 0);
+
+                const gravBadge = (g) => {
+                    const m = { baja: "badge-blue", media: "badge-amber", alta: "badge-red", critica: "badge-red" };
+                    return `<span class="badge ${m[(g || "baja").toLowerCase()] || "badge-muted"}">Gravedad ${esc(g || "baja")}</span>`;
+                };
+
+                document.getElementById("panel-expediente").innerHTML = `
+                    <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+                        <div class="kpi-card">
+                            <div class="kpi-icon amber"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="kpi-info"><strong>${activas.length}</strong><span>Faltas Activas</span></div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fas fa-balance-scale"></i></div>
+                            <div class="kpi-info"><strong>${puntosActivos}</strong><span>Puntos Acumulados</span></div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon green"><i class="fas fa-history"></i></div>
+                            <div class="kpi-info"><strong>${faltas.length}</strong><span>Registros Históricos</span></div>
+                        </div>
+                    </div>
+
+                    <article class="panel-card">
+                        <div class="panel-card-header">
+                            <h2><i class="fas fa-gavel"></i> Expediente Disciplinario</h2>
+                            <span class="badge badge-muted">Uso interno confidencial</span>
+                        </div>
+                        ${faltas.length === 0 ? `
+                            <div class="clean-record-box">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>Expediente Impecable</h3>
+                                <p>No tienes faltas disciplinarias ni advertencias registradas en el sistema de ZyrIsland.</p>
+                            </div>
+                        ` : faltas.map((f) => `
+                            <div class="fault-card grav-${esc((f.gravedad || "baja").toLowerCase())}">
+                                <div class="task-header-top">
+                                    <div>
+                                        <span class="task-id-label">${esc(f.id || "FLT")} • ${esc(f.tipo || "Amonestación")}</span>
+                                        <h3 style="margin:0;font-size:1.12rem;font-weight:800;">${esc(f.titulo || "Registro disciplinario")}</h3>
+                                    </div>
+                                    <div class="task-badges-row">
+                                        ${gravBadge(f.gravedad)}
+                                        <span class="badge ${String(f.estado).toLowerCase() === "activa" ? "badge-red" : "badge-green"}">${esc(f.estado || "resuelta")}</span>
+                                        <span class="badge badge-muted">${Number(f.puntos || 0)} pts</span>
+                                    </div>
+                                </div>
+                                <div class="task-meta-strip">
+                                    <span><i class="fas fa-user-shield"></i> Emitido por: <strong>${esc(f.emitido_por || "Dirección")}</strong></span>
+                                    <span><i class="fas fa-calendar"></i> Fecha: <strong>${esc(f.fecha || "—")}</strong></span>
+                                    <span><i class="fas fa-calendar-check"></i> Expira: <strong>${esc(f.expira || "No expira")}</strong></span>
+                                </div>
+                                <div class="discord-md">${md(f.motivo_md || "")}</div>
+                                ${f.accion_correctiva ? `
+                                    <div style="margin-top:12px;padding:10px 14px;border-radius:7px;background:rgba(255,255,255,0.04);font-size:0.84rem;">
+                                        <strong><i class="fas fa-wrench highlight"></i> Acción correctiva:</strong> ${esc(f.accion_correctiva)}
+                                    </div>` : ""}
+                                ${(f.evidencia_imagenes || []).length > 0 ? `
+                                    <div class="task-gallery-grid">
+                                        ${f.evidencia_imagenes.map((img) => {
+                                            const u = safeUrl(img.url);
+                                            if (!u) return "";
+                                            return `
+                                                <button type="button" class="task-gallery-item" data-lightbox-url="${esc(u)}" data-lightbox-title="${esc(img.titulo || "Evidencia")}">
+                                                    <img src="${esc(u)}" alt="${esc(img.titulo || "Evidencia")}">
+                                                    <span class="task-gallery-caption">${esc(img.titulo || "Evidencia")}</span>
+                                                </button>`;
+                                        }).join("")}
+                                    </div>` : ""}
+                            </div>
+                        `).join("")}
+                    </article>
+                `;
+            }
+
+            function renderEquipo() {
+                const recursos = Array.isArray(state.portalConfig?.enlaces_rapidos) ? state.portalConfig.enlaces_rapidos : [];
+                document.getElementById("panel-equipo").innerHTML = `
+                    <article class="panel-card">
+                        <div class="panel-card-header">
+                            <h2><i class="fas fa-users"></i> Directorio del ZyrIsland Team</h2>
+                            <span class="badge badge-muted">${state.allEmployees.length} integrantes</span>
+                        </div>
+                        <div class="team-directory-grid">
+                            ${state.allEmployees.map((m) => `
+                                <div class="team-card">
+                                    <div class="team-card-top">
+                                        <img src="${esc(avatarUrlFor(m))}" alt="${esc(m.nombre_usuario)}" onerror="this.onerror=null;this.src='https://mc-heads.net/avatar/Steve/160';">
+                                        <div>
+                                            <h4>${esc(m.nombre_usuario)}</h4>
+                                            <small>${esc(m.cargo_principal || "Staff")}</small><br>
+                                            ${m.alias_discord ? `<span class="badge badge-discord" style="margin-top:5px;"><i class="fab fa-discord"></i> ${esc(m.alias_discord)}</span>` : ""}
+                                        </div>
+                                    </div>
+                                    <div class="task-badges-row" style="margin-bottom:10px;">
+                                        <span class="badge badge-green">${esc(m.estado_laboral || "Activo")}</span>
+                                        <span class="badge badge-muted">${esc(m.departamento || "Equipo")}</span>
+                                    </div>
+                                    <div style="font-size:0.78rem;color:var(--text-muted);">
+                                        <i class="fas fa-clock highlight"></i> ${esc(m.horario_disponibilidad || "Flexible")}
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </article>
+
+                    <article class="panel-card">
+                        <div class="panel-card-header">
+                            <h2><i class="fas fa-compass"></i> Recursos Rápidos del Staff</h2>
+                        </div>
+                        <div class="resources-grid">
+                            ${recursos.map((r) => `
+                                <a class="resource-link-card" href="${esc(safeUrl(r.url) || "#")}" target="_blank" rel="noopener noreferrer">
+                                    <i class="${esc(r.icono || "fas fa-link")}"></i>
+                                    <div>
+                                        <strong>${esc(r.titulo)}</strong>
+                                        <span>${esc(r.descripcion || "")}</span>
+                                    </div>
+                                </a>
+                            `).join("")}
+                        </div>
+                    </article>
+                `;
+            }
+
+            function renderAdminLab() {
+                const isPriv = state.account?.nivel === "admin" || state.account?.nivel === "lead";
+                document.getElementById("admin-tab-btn").style.display = isPriv ? "inline-flex" : "none";
+                document.getElementById("mob-admin-tab-btn").style.display = isPriv ? "flex" : "none";
+                if (!isPriv) return;
+
+                const container = document.getElementById("panel-admin");
+
+                if (state.adminInitialized) {
+                    const tbody = container.querySelector("#admin-staff-tbody");
+                    if (tbody) tbody.innerHTML = buildAdminTableRows();
+                    return;
+                }
+                state.adminInitialized = true;
+
+                container.innerHTML = `
+                    <article class="panel-card">
+                        <div class="panel-card-header">
+                            <h2><i class="fas fa-chart-bar"></i> Resumen General del Equipo</h2>
+                            <span class="badge badge-purple">Acceso ${esc(state.account.nivel)}</span>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Empleado</th>
+                                        <th>UIDD</th>
+                                        <th>Nivel / Estado</th>
+                                        <th>Tareas Pend.</th>
+                                        <th>Faltas Activas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-staff-tbody">${buildAdminTableRows()}</tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="panel-card">
+                        <div class="panel-card-header">
+                            <h2><i class="fas fa-magic"></i> Creador de Trabajos + Vista Previa Discord Markdown</h2>
+                            <span class="badge badge-muted">Generador JSON para dat-manager.json</span>
+                        </div>
+                        <div class="admin-form-grid">
+                            <input id="adm-id" class="toolbar-input mono" placeholder="ID (ej. JOB-401)" value="JOB-${Math.floor(400 + Math.random() * 500)}">
+                            <input id="adm-titulo" class="toolbar-input" placeholder="Título de la tarea" value="Nuevo reto para ZyrIsland">
+                            <select id="adm-cat" class="toolbar-select">
+                                <option>Desarrollo</option><option>Build</option><option>Arte</option>
+                                <option>Producción</option><option>QA</option><option>Organización</option>
+                            </select>
+                            <select id="adm-prio" class="toolbar-select">
+                                <option value="critica">Prioridad Crítica</option>
+                                <option value="alta" selected>Prioridad Alta</option>
+                                <option value="media">Prioridad Media</option>
+                                <option value="baja">Prioridad Baja</option>
+                            </select>
+                            <input id="adm-limite" class="toolbar-input" type="datetime-local">
+                            <input id="adm-tags" class="toolbar-input" placeholder="Etiquetas separadas por coma (ej. hud,ui)">
+                        </div>
+                        <input id="adm-imgs" class="toolbar-input" style="width:100%;margin-bottom:14px;" placeholder="URLs de imágenes adjuntas separadas por coma (opcional)">
+
+                        <div class="md-toolbar" aria-label="Formato rápido Discord">
+                            <button type="button" class="md-tool-btn" data-md="**texto**"><b>B</b></button>
+                            <button type="button" class="md-tool-btn" data-md="*texto*"><i>I</i></button>
+                            <button type="button" class="md-tool-btn" data-md="__texto__"><u>U</u></button>
+                            <button type="button" class="md-tool-btn" data-md="~~texto~~"><s>S</s></button>
+                            <button type="button" class="md-tool-btn" data-md="||spoiler||"><i class="fas fa-eye-slash"></i> Spoiler</button>
+                            <button type="button" class="md-tool-btn" data-md="# Título"># H1</button>
+                            <button type="button" class="md-tool-btn" data-md="## Subtítulo">## H2</button>
+                            <button type="button" class="md-tool-btn" data-md="-# Nota pequeña">-# Sub</button>
+                            <button type="button" class="md-tool-btn" data-md="> Cita">&gt; Cita</button>
+                            <button type="button" class="md-tool-btn" data-md="- [ ] Subtarea"><i class="far fa-check-square"></i> Check</button>
+                            <button type="button" class="md-tool-btn" data-md="\`código\`"><i class="fas fa-code"></i></button>
+                            <button type="button" class="md-tool-btn" data-md="![alt](https://app.zyrisland.net/assets/backgrounds/render_002.png)"><i class="fas fa-image"></i> Img</button>
+                            <button type="button" class="md-tool-btn" data-md="<t:${Math.floor(Date.now()/1000)+86400}:R>"><i class="fas fa-clock"></i> Ts</button>
+                        </div>
+
+                        <div class="admin-builder-grid">
+                            <textarea id="adm-md-input" class="md-textarea">## Objetivo\nRevisar **todos los detalles** antes del *betatest*.\n\n- [ ] Probar en `1.21.11`\n- [ ] Subir captura\n\n||Clave staging: ZYR-2026||</textarea>
+                            <div id="adm-md-preview" class="md-preview-box discord-md"></div>
+                        </div>
+
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+                            <button type="button" id="adm-copy-json" class="btn-primary">
+                                <i class="fas fa-copy"></i> Copiar JSON de esta Tarea
+                            </button>
+                            <button type="button" id="adm-gen-hash" class="btn-secondary">
+                                <i class="fas fa-key"></i> Generar Hash SHA-256
+                            </button>
+                        </div>
+                        <pre id="adm-json-output" style="display:none;margin-top:14px;background:#09090d;border:1px solid #2b2b3a;border-radius:8px;padding:14px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:#9ee6c2;"></pre>
+                    </article>
+                `;
+
+                const mdInput = document.getElementById("adm-md-input");
+                const mdPreview = document.getElementById("adm-md-preview");
+                const updatePreview = () => { mdPreview.innerHTML = md(mdInput.value); };
+                mdInput.addEventListener("input", updatePreview);
+                updatePreview();
+
+                container.querySelectorAll(".md-tool-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const snippet = btn.dataset.md;
+                        const s = mdInput.selectionStart;
+                        const end = mdInput.selectionEnd;
+                        mdInput.value = mdInput.value.slice(0, s) + snippet + mdInput.value.slice(end);
+                        mdInput.focus();
+                        updatePreview();
+                    });
+                });
+
+                document.getElementById("adm-copy-json").addEventListener("click", () => {
+                    const rawImgs = document.getElementById("adm-imgs").value
+                        .split(",")
+                        .map((x) => x.trim())
+                        .filter(Boolean)
+                        .map((u, idx) => ({ url: u, titulo: `Adjunto ${idx + 1}` }));
+
+                    const limVal = document.getElementById("adm-limite").value;
+                    const obj = {
+                        id: document.getElementById("adm-id").value.trim() || "JOB-NEW",
+                        titulo: document.getElementById("adm-titulo").value.trim() || "Nueva Tarea",
+                        categoria: document.getElementById("adm-cat").value,
+                        prioridad: document.getElementById("adm-prio").value,
+                        estado: "pendiente",
+                        fecha_asignacion: new Date().toISOString().slice(0, 10),
+                        fecha_limite: limVal ? new Date(limVal).toISOString() : "",
+                        asignado_por: state.employee?.nombre_usuario || "Dirección",
+                        etiquetas: document.getElementById("adm-tags").value.split(",").map((x) => x.trim()).filter(Boolean),
+                        contenido_md: mdInput.value,
+                        imagenes: rawImgs
+                    };
+                    const outStr = JSON.stringify(obj, null, 2);
+                    const outPre = document.getElementById("adm-json-output");
+                    outPre.textContent = outStr;
+                    outPre.style.display = "block";
+                    navigator.clipboard?.writeText(outStr).then(() => {
+                        ZyrAuth.showToast("success", "JSON copiado", "Pégalo dentro de trabajos_pendientes en data/dat-manager.json.");
+                    });
+                });
+
+                document.getElementById("adm-gen-hash").addEventListener("click", async () => {
+                    const plain = prompt("Escribe la contraseña para generar su hash SHA-256 (para dat-uidd.json):");
+                    if (!plain) return;
+                    try {
+                        const h = await ZyrAuth.sha256Hex(plain);
+                        const outPre = document.getElementById("adm-json-output");
+                        outPre.textContent = `"password_sha256": "${h}"`;
+                        outPre.style.display = "block";
+                        navigator.clipboard?.writeText(h);
+                        ZyrAuth.showToast("success", "Hash SHA-256 generado", "Copiado al portapapeles para pegar en dat-uidd.json.");
+                    } catch (err) {
+                        ZyrAuth.showToast("error", "No disponible", err.message);
+                    }
+                });
+            }
+
+            function buildAdminTableRows() {
+                return state.allEmployees.map((emp) => {
+                    const acc = state.allAccounts.find((a) => String(a.uidd).toUpperCase() === String(emp.uidd).toUpperCase()) || {};
+                    const pend = (emp.trabajos_pendientes || []).filter((t) => t.estado !== "completado").length;
+                    const faltas = (emp.faltas_disciplinarias || []).filter((f) => String(f.estado).toLowerCase() === "activa").length;
+                    return `
+                        <tr>
+                            <td><strong>${esc(emp.nombre_usuario)}</strong><br><small style="color:var(--text-muted);">${esc(emp.cargo_principal || "")}</small></td>
+                            <td class="mono">${esc(emp.uidd)}</td>
+                            <td><span class="badge ${acc.estado === "activo" ? "badge-green" : "badge-red"}">${esc(acc.nivel || "staff")} • ${esc(acc.estado || "desconocido")}</span></td>
+                            <td><strong>${pend}</strong></td>
+                            <td><strong style="color:${faltas > 0 ? "#ff6b79" : "#6ee7b7"};">${faltas}</strong></td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            function renderAll() {
+                document.getElementById("nav-user-name").textContent = state.employee.nombre_usuario;
+                document.getElementById("nav-user-avatar").src = avatarUrlFor(state.employee);
+                renderOverview();
+                renderTasks();
+                renderExpediente();
+                renderEquipo();
+                renderAdminLab();
+            }
+
+            let isFirstSync = true;
+            async function pollSync() {
+                if (!session.loggedIn || !ZyrAuth.isValidUIDD(session.uidd)) {
+                    showUnauthorized("NO AUTORIZADO", "No hay una sesión activa válida. Inicia sesión con tu código de trabajo XXXX-XXXX-XXXX.");
+                    return;
+                }
+
+                try {
+                    const [uiddData, mgrData] = await Promise.all([
+                        ZyrAuth.fetchJsonNoCache("data/dat-uidd.json"),
+                        ZyrAuth.fetchJsonNoCache("data/dat-manager.json")
+                    ]);
+
+                    const uStr = JSON.stringify(uiddData);
+                    const mStr = JSON.stringify(mgrData);
+
+                    const cuentas = Array.isArray(uiddData.cuentas) ? uiddData.cuentas : [];
+                    const acc = cuentas.find((c) => String(c.uidd || "").trim().toUpperCase() === session.uidd);
+
+                    if (!acc || String(acc.estado || "").toLowerCase() !== "activo") {
+                        ZyrAuth.clearSession();
+                        showUnauthorized("ACCESO REVOCADO", "Tu código de empleado fue suspendido o eliminado en dat-uidd.json.");
+                        return;
+                    }
+
+                    const empleados = Array.isArray(mgrData.empleados) ? mgrData.empleados : [];
+                    const emp = empleados.find((e) => String(e.uidd || "").trim().toUpperCase() === session.uidd);
+                    if (!emp) {
+                        showUnauthorized("PERFIL NO ENCONTRADO", `El código ${session.uidd} existe, pero no tiene perfil registrado en dat-manager.json.`);
+                        return;
+                    }
+
+                    if (isFirstSync || uStr !== state.lastUiddJson || mStr !== state.lastManagerJson) {
+                        state.lastUiddJson = uStr;
+                        state.lastManagerJson = mStr;
+                        state.account = acc;
+                        state.employee = emp;
+                        state.allEmployees = empleados;
+                        state.allAccounts = cuentas;
+                        state.portalConfig = mgrData.config_portal || {};
+
+                        if (isFirstSync) {
+                            document.getElementById("state-screen").style.display = "none";
+                            document.getElementById("app-shell").style.display = "block";
+                            isFirstSync = false;
+                        }
+                        renderAll();
+                    }
+
+                    const syncPill = document.getElementById("sync-pill");
+                    if (syncPill) {
+                        syncPill.innerHTML = `<span class="pulse-dot-green"></span> LIVE 2S`;
+                    }
+                } catch (err) {
+                    if (isFirstSync) {
+                        showUnauthorized("ERROR DE CARGA", "No se pudieron leer data/dat-uidd.json y data/dat-manager.json. Sube el sitio a GitHub Pages o ábrelo con Live Server.");
+                    } else {
+                        const syncPill = document.getElementById("sync-pill");
+                        if (syncPill) syncPill.innerHTML = `<span class="pulse-dot-red"></span> RECONECTANDO`;
+                    }
+                }
+            }
+
+            pollSync();
+            setInterval(pollSync, 2000);
+        })();
+    </script>
+</body>
+</html>

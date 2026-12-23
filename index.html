@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#cc1224">
+    <title>Staff Login | ZyrAkaTV™</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ZYRAKATV™ • WORKER PORTAL">
+    <meta property="og:title" content="🔐 Portal de Empleados — ZyrIsland Team">
+    <meta property="og:description" content="Acceso interno exclusivo para personal autorizado de ZyrAkaTV™ y ZyrIsland mediante código de trabajo UIDD.">
+    <meta property="og:image" content="https://app.zyrisland.net/assets/backgrounds/render_004.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" href="https://zyrisland.net/favicon/favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="https://zyrisland.net/favicon/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/worker.css">
+</head>
+<body>
+    <div class="bg-stage-media" aria-hidden="true"></div>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+    <canvas id="bg-particles" class="bg-particles" aria-hidden="true"></canvas>
+    <div class="bg-radial-gradient" aria-hidden="true"></div>
+    <div class="ambient-orb orb-left" aria-hidden="true"></div>
+    <div class="ambient-orb orb-right" aria-hidden="true"></div>
+
+    <main class="login-shell">
+        <section class="login-card spotlight-surface" aria-label="Inicio de sesión para empleados">
+            <div class="login-brand-row">
+                <img src="https://app.zyrisland.net/assets/icons/zyrakatv-ico.png" alt="Logo ZyrAkaTV">
+                <div class="brand-text-col">
+                    <span class="brand-title">ZYRAKA<sup style="font-size:0.55em;font-weight:400;">™</sup></span>
+                    <span class="brand-subtitle">WORKER PORTAL</span>
+                </div>
+            </div>
+
+            <div class="login-kicker">
+                <span class="pulse-dot-red"></span>
+                ACCESO RESTRINGIDO • EQUIPO
+            </div>
+
+            <div class="login-header">
+                <h1>Iniciar Sesión <span class="highlight">Staff</span></h1>
+                <p>Ingresa tu código de trabajo único y tu contraseña personal para acceder al panel interno de ZyrIsland.</p>
+            </div>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="uidd-input">
+                        <span>Código de Trabajo (UIDD)</span>
+                        <span class="hint">XXXX-XXXX-XXXX</span>
+                    </label>
+                    <div class="input-wrap">
+                        <i class="fas fa-id-badge input-icon"></i>
+                        <input
+                            type="text"
+                            id="uidd-input"
+                            class="worker-input uidd-input"
+                            placeholder="ZYR1-2026-A001"
+                            maxlength="14"
+                            autocomplete="username"
+                            spellcheck="false"
+                            required
+                        >
+                        <button type="button" class="input-action-btn" id="btn-clear-uidd" title="Limpiar código" aria-label="Limpiar código">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="pass-input">
+                        <span>Contraseña Personal</span>
+                    </label>
+                    <div class="input-wrap">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input
+                            type="password"
+                            id="pass-input"
+                            class="worker-input"
+                            placeholder="Ingresa tu clave asignada"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" class="input-action-btn" id="btn-toggle-pass" title="Mostrar u ocultar clave" aria-label="Mostrar u ocultar clave">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember-me" checked>
+                        <span>Mantener sesión (7 días)</span>
+                    </label>
+                    <span class="mono" style="font-size:0.72rem;color:#7e7e94;">v1.0 • LIVE</span>
+                </div>
+
+                <button type="submit" id="btn-submit" class="btn-primary" style="width:100%;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Verificar e Ingresar</span>
+                </button>
+            </form>
+
+            <div class="login-footer-links">
+                <a href="https://zyrisland.net/"><i class="fas fa-arrow-left"></i> zyrisland.net</a>
+                <a href="https://app.zyrisland.net/"><i class="fas fa-play"></i> Events Client</a>
+            </div>
+        </section>
+
+        <p class="login-security-note">
+            <i class="fas fa-shield-alt highlight"></i> Portal exclusivo para integrantes del <strong>ZyrIsland Team</strong>. Todos los cambios y tareas se sincronizan desde <code>dat-uidd.json</code> y <code>dat-manager.json</code>.
+        </p>
+    </main>
+
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <script src="js/worker-auth.js"></script>
+    <script>
+        (function () {
+            ZyrAuth.initParticles("bg-particles");
+            ZyrAuth.bindSpotlights();
+
+            const form = document.getElementById("login-form");
+            const uiddInput = document.getElementById("uidd-input");
+            const passInput = document.getElementById("pass-input");
+            const rememberMe = document.getElementById("remember-me");
+            const submitBtn = document.getElementById("btn-submit");
+            const togglePassBtn = document.getElementById("btn-toggle-pass");
+            const clearUiddBtn = document.getElementById("btn-clear-uidd");
+
+            const LOCK_KEY = "zyr_worker_lock_until";
+            const FAIL_KEY = "zyr_worker_fail_count";
+
+            (async function checkExistingSession() {
+                const session = ZyrAuth.getSession();
+                if (!session.loggedIn || !ZyrAuth.isValidUIDD(session.uidd)) return;
+                try {
+                    const data = await ZyrAuth.fetchJsonNoCache("data/dat-uidd.json");
+                    const acc = (data.cuentas || []).find((c) => c.uidd.toUpperCase() === session.uidd);
+                    if (acc && acc.estado === "activo") {
+                        window.location.replace("dashboard.html");
+                    } else {
+                        ZyrAuth.clearSession();
+                    }
+                } catch (_) {
+                }
+            })();
+
+            uiddInput.addEventListener("input", () => {
+                uiddInput.value = ZyrAuth.formatUIDD(uiddInput.value);
+            });
+
+            clearUiddBtn.addEventListener("click", () => {
+                uiddInput.value = "";
+                uiddInput.focus();
+            });
+
+            togglePassBtn.addEventListener("click", () => {
+                const isPwd = passInput.type === "password";
+                passInput.type = isPwd ? "text" : "password";
+                togglePassBtn.innerHTML = `<i class="fas ${isPwd ? "fa-eye-slash" : "fa-eye"}"></i>`;
+            });
+
+            function setLoading(loading) {
+                submitBtn.disabled = loading;
+                submitBtn.innerHTML = loading
+                    ? `<i class="fas fa-spinner fa-spin"></i><span>Verificando credenciales...</span>`
+                    : `<i class="fas fa-sign-in-alt"></i><span>Verificar e Ingresar</span>`;
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const lockUntil = Number(sessionStorage.getItem(LOCK_KEY) || 0);
+                if (Date.now() < lockUntil) {
+                    const secs = Math.ceil((lockUntil - Date.now()) / 1000);
+                    ZyrAuth.showToast("warning", "Espera un momento", `Demasiados intentos fallidos. Reintenta en ${secs}s.`);
+                    return;
+                }
+
+                const uidd = ZyrAuth.formatUIDD(uiddInput.value);
+                const password = passInput.value;
+                uiddInput.value = uidd;
+
+                if (!ZyrAuth.isValidUIDD(uidd)) {
+                    ZyrAuth.showToast("error", "Formato inválido", "El código de trabajo debe tener formato XXXX-XXXX-XXXX.");
+                    uiddInput.focus();
+                    return;
+                }
+
+                if (!password) {
+                    ZyrAuth.showToast("error", "Contraseña requerida", "Ingresa tu clave personal para continuar.");
+                    passInput.focus();
+                    return;
+                }
+
+                setLoading(true);
+                try {
+                    const uiddData = await ZyrAuth.fetchJsonNoCache("data/dat-uidd.json");
+                    const cuentas = Array.isArray(uiddData.cuentas) ? uiddData.cuentas : [];
+                    const account = cuentas.find((c) => String(c.uidd || "").trim().toUpperCase() === uidd);
+
+                    let ok = false;
+                    if (account) {
+                        ok = await ZyrAuth.verifyPassword(password, account);
+                    }
+
+                    if (!account || !ok) {
+                        const fails = Number(sessionStorage.getItem(FAIL_KEY) || 0) + 1;
+                        sessionStorage.setItem(FAIL_KEY, String(fails));
+                        if (fails >= 5) {
+                            sessionStorage.setItem(LOCK_KEY, String(Date.now() + 15000));
+                            sessionStorage.setItem(FAIL_KEY, "0");
+                            ZyrAuth.showToast("warning", "Acceso bloqueado", "5 intentos fallidos. Espera 15 segundos antes de volver a intentar.");
+                        } else {
+                            ZyrAuth.showToast("error", "Acceso denegado", "El código UIDD o la contraseña son incorrectos.");
+                        }
+                        setLoading(false);
+                        return;
+                    }
+
+                    if (String(account.estado || "").toLowerCase() !== "activo") {
+                        ZyrAuth.showToast("error", "Cuenta suspendida", "Tu código de empleado no se encuentra activo. Contacta a Dirección.");
+                        setLoading(false);
+                        return;
+                    }
+
+                    let displayName = uidd;
+                    try {
+                        const mgr = await ZyrAuth.fetchJsonNoCache("data/dat-manager.json");
+                        const emp = (mgr.empleados || []).find((m) => String(m.uidd || "").toUpperCase() === uidd);
+                        if (emp && emp.nombre_usuario) displayName = emp.nombre_usuario;
+                    } catch (_) {}
+
+                    sessionStorage.removeItem(FAIL_KEY);
+                    sessionStorage.removeItem(LOCK_KEY);
+                    ZyrAuth.saveSession(uidd, displayName, rememberMe.checked);
+                    ZyrAuth.showToast("success", "Acceso concedido", `Bienvenido/a al portal, ${displayName}. Redirigiendo...`);
+
+                    setTimeout(() => {
+                        window.location.replace("dashboard.html");
+                    }, 950);
+                } catch (err) {
+                    ZyrAuth.showToast("error", "Error de conexión", err.message || "No se pudo leer data/dat-uidd.json.");
+                    setLoading(false);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

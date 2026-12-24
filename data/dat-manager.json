@@ -61,31 +61,26 @@
       "logros": [
         { "titulo": "Arquitectura Web v3", "icono": "fas fa-code", "fecha": "2026-12" },
         { "titulo": "Lanzamiento Portal Staff", "icono": "fas fa-shield-alt", "fecha": "2026-12" },
-        { "titulo": "Creadora de ZyrIsland", "icono": "fas fa-crown", "fecha": "2025-01" }
+        { "titulo": "Creadora de ZyrIsland", "icono": "fas fa-crown", "fecha": "2025-01" },
+        { "titulo": "TEMPLATE", "icono": "fas fa-crown", "fecha": "2027-12" }
       ],
       "trabajos_pendientes": [
         {
-          "id": "JOB-101",
-          "titulo": "Ajustes finales del HUD & títulos animados 20 FPS",
+          "id": "JOB-XXX",
+          "titulo": "TEMPLATE",
           "categoria": "Desarrollo",
-          "prioridad": "critica",
-          "estado": "en_progreso",
-          "fecha_asignacion": "2026-12-21",
+          "prioridad": "baja",
+          "estado": "pendiente",
+          "fecha_asignacion": "2027-12-1",
           "fecha_limite": "2026-12-29T22:00:00-06:00",
           "asignado_por": "Dirección General",
-          "etiquetas": ["hud", "resourcepack", "itemsadder"],
-          "contenido_md": "# Especificación Técnica\nNecesitamos pulir la secuencia animada del lobby principal con **todas las etiquetas soportadas**:\n\n### Checklist de entrega\n- [x] Extraer frames RGBA `256x256` a *20 FPS* con FFmpeg\n- [x] Limpiar fondo verde (`#00d970`) y empaquetar Unicode\n- [ ] Verificar __sincronización sonora__ en `sounds.json`\n- [ ] ~~Eliminar respaldo antiguo~~ (mantener en `/legacy` hasta confirmar)\n\n```json\n{\n  \"ui.zyr_banner\": {\n    \"sounds\": [\"zyrisland:intro_sting\"]\n  }\n}\n```\n\n>>> **Nota importante:**\nLa fecha límite cae el <t:1767067200:F> (<t:1767067200:R>).\nAvísame a @Elgangaa en #dev-logs si detectan algún *flicker*.\nContraseña de prueba de staging: ||ZYR-STAGE-2026||\n\nConsulta el [portal de instancias](https://app.zyrisland.net/) para las pruebas.\n\n![Vista previa del escenario](https://app.zyrisland.net/assets/backgrounds/render_003.png)\n-# Referencia visual capturada directamente del entorno interno.",
+          "etiquetas": ["template"],
+          "contenido_md": "# Especificación Técnica\nNecesitamos pulir la secuencia animada del lobby principal con **todas las etiquetas soportadas**:\n\n### Checklist de entrega",
           "imagenes": [
             {
-              "url": "https://app.zyrisland.net/assets/backgrounds/render_002.png",
-              "titulo": "Concepto de iluminación y color"
+              "url": "TEMPLATE",
+              "titulo": "TEMPLATE"
             },
-            {
-              "url": "https://app.zyrisland.net/assets/backgrounds/render_005.png",
-              "titulo": "Render general del set"
-            }
-          ]
-        },
         {
           "id": "JOB-102",
           "titulo": "Publicar anuncio de betatest en Discord",
@@ -100,13 +95,28 @@
           "imagenes": []
         }
       ],
-      "faltas_disciplinarias": [],
+      "faltas_disciplinarias": [
+        {
+          "id": "FLT-XXX",
+          "tipo": "TEMPLATE",
+          "gravedad": "baja",
+          "estado": "resuelta",
+          "puntos": 0,
+          "fecha": "2026-11-12",
+          "expira": "2026-12-12",
+          "emitido_por": "CynAkaAguilar",
+          "titulo": "TEMPLATE",
+          "motivo_md": "TEMPLATE",
+          "accion_correctiva": "TEMPLATE",
+          "evidencia_imagenes": []
+        }
+      ],
       "notas_rrhh": [
         {
-          "fecha": "2026-12-20",
-          "autor": "Dirección General",
+          "fecha": "2026-12-1",
+          "autor": "Direccion General",
           "tipo": "reconocimiento",
-          "texto": "Excelente despliegue del sistema de perfiles de miembros y portal web responsive."
+          "texto": "TEMPLATE"
         }
       ]
     },

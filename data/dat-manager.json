@@ -37,26 +37,26 @@
   },
   "empleados": [
     {
-      "uidd": "ZYR1-2026-A001",
+      "uidd": "SYG1-20F6-AC45",
       "nombre_usuario": "CynAkaAguilar",
       "alias_discord": "@cynagl",
       "minecraft_ign": "ZyrAkaAguilar",
       "foto_perfil": "",
-      "banner_url": "https://app.zyrisland.net/assets/backgrounds/render_004.png",
+      "banner_url": "https://app.zyrisland.net/assets/backgrounds/render_002.png",
       "cargo_principal": "Fundadora & Lead Developer",
       "departamento": "Dirección & Desarrollo",
       "especialidades": ["Fundadora", "Directora de Eventos", "Lead Developer", "Productora"],
       "estado_laboral": "Activo",
-      "fecha_ingreso": "2025-01-15",
+      "fecha_ingreso": "2021-4-16",
       "horario_disponibilidad": "Lunes a Viernes • 4:00 PM – 9:00 PM (CR)",
       "zona_horaria": "America/Costa_Rica (UTC-6)",
       "tipo_acuerdo": "Equipo Fundador",
       "descripcion": "Directora creativa y desarrolladora principal de **ZyrAkaTV™**. Encargada de la arquitectura web (`zyrisland.net`), *resource packs*, sistemas de eventos y producción general.",
       "estadisticas": {
-        "tareas_completadas_total": 48,
-        "puntualidad_pct": 99,
-        "racha_semanas": 14,
-        "xp_staff": 1820
+        "tareas_completadas_total": 0,
+        "puntualidad_pct": 100,
+        "racha_semanas": 0,
+        "xp_staff": 5000
       },
       "logros": [
         { "titulo": "Arquitectura Web v3", "icono": "fas fa-code", "fecha": "2026-12" },

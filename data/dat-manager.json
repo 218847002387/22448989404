@@ -140,7 +140,7 @@
         "tareas_completadas_total": 0,
         "puntualidad_pct": 100,
         "racha_semanas": 0,
-        "xp_staff": 0
+        "xp_staff": 10
       },
       "logros": [
         { "titulo": "Obrero Unico", "icono": "fas fa-cubes", "fecha": "2025-4" },

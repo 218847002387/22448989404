@@ -166,15 +166,15 @@
       "especialidades": ["Lead Artist", "Estética & Arte", "Betatester"],
       "estado_laboral": "Activo",
       "fecha_ingreso": "2025-03-10",
-      "horario_disponibilidad": "Lunes, Miércoles y Fines de Semana",
+      "horario_disponibilidad": "no definido",
       "zona_horaria": "America/Costa_Rica (UTC-6)",
       "tipo_acuerdo": "Equipo Creativo",
       "descripcion": "Artista principal del **ZyrIsland Team**. Responsable de la dirección estética, diseño visual y todo el arte del canal y servidor de Discord.",
       "estadisticas": {
-        "tareas_completadas_total": 36,
-        "puntualidad_pct": 97,
-        "racha_semanas": 10,
-        "xp_staff": 1410
+        "tareas_completadas_total": 0,
+        "puntualidad_pct": 0,
+        "racha_semanas": 0,
+        "xp_staff": 0
       },
       "logros": [
         { "titulo": "Dirección Visual Oficial", "icono": "fas fa-palette", "fecha": "2026-10" },

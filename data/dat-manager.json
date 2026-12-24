@@ -121,7 +121,7 @@
       ]
     },
     {
-      "uidd": "ZYR1-2026-B002",
+      "uidd": "2H71-2ICS-B0C2",
       "nombre_usuario": "Elgangaa",
       "alias_discord": "@gangathe",
       "minecraft_ign": "Elgangaa",
@@ -135,59 +135,25 @@
       "horario_disponibilidad": "Martes a Domingo • 5:00 PM – 9:30 PM (CR)",
       "zona_horaria": "America/Costa_Rica (UTC-6)",
       "tipo_acuerdo": "Equipo Fundador",
-      "descripcion": "Co-Fundador de **ZyrAkaTV™**, responsable de la __organización logística__ y construcción principal de arenas y lobbies de *ZyrIsland*.",
+      "descripcion": "Co-Fundador de **ZyrAkaTV™**, responsable de la __organización__ y construcción principal de arenas y lobbies de *ZyrAkaTV*.",
       "estadisticas": {
-        "tareas_completadas_total": 31,
-        "puntualidad_pct": 94,
-        "racha_semanas": 7,
-        "xp_staff": 1240
+        "tareas_completadas_total": 0,
+        "puntualidad_pct": 100,
+        "racha_semanas": 0,
+        "xp_staff": 0
       },
       "logros": [
-        { "titulo": "Arena Principal Completada", "icono": "fas fa-cubes", "fecha": "2026-11" },
-        { "titulo": "Betatester Veterano", "icono": "fas fa-bug", "fecha": "2026-08" }
+        { "titulo": "Obrero Unico", "icono": "fas fa-cubes", "fecha": "2025-4" },
+        { "titulo": "Betatester Veterano", "icono": "fas fa-bug", "fecha": "2025-08" }
       ],
-      "trabajos_pendientes": [
-        {
-          "id": "JOB-201",
-          "titulo": "Remodelación de spawns y zona de espera",
-          "categoria": "Build",
-          "prioridad": "alta",
-          "estado": "en_progreso",
-          "fecha_asignacion": "2026-12-19",
-          "fecha_limite": "2026-12-30T20:00:00-06:00",
-          "asignado_por": "CynAkaAguilar",
-          "etiquetas": ["lobby", "worldedit", "spawn"],
-          "contenido_md": "## Requerimientos de construcción\nAmpliar el radio de la plataforma central para soportar **40 jugadores simultáneos** sin congestionar la cámara de presentación.\n\n- [x] Nivelar perímetro exterior y barreras invisibles\n- [ ] Colocar iluminación indirecta (*light blocks* nivel `12`)\n- [ ] Dejar espacio libre en el pedestal norte para los `NPC` de clasificación\n\n> Coordina los colores del suelo con @AvaTheCatto antes de texturizar los muros.\n\n-# Entrega objetivo: <t:1767146400:D>",
-          "imagenes": [
-            {
-              "url": "https://app.zyrisland.net/assets/backgrounds/render_003.png",
-              "titulo": "Referencia de escala y paleta"
-            }
-          ]
-        }
-      ],
-      "faltas_disciplinarias": [
-        {
-          "id": "FLT-001",
-          "tipo": "Nota de Seguimiento",
-          "gravedad": "baja",
-          "estado": "resuelta",
-          "puntos": 0,
-          "fecha": "2026-11-12",
-          "expira": "2026-12-12",
-          "emitido_por": "CynAkaAguilar",
-          "titulo": "Ejemplo: Entrega sin copia de respaldo previa",
-          "motivo_md": "Durante una actualización del mapa de pruebas se olvidó subir el **backup `.zip`** al repositorio antes de aplicar *WorldEdit*.\n\n- No hubo pérdida de datos\n- Se reforzó el protocolo en #normativa-staff",
-          "accion_correctiva": "Realizar backup obligatorio antes de cada sesión de construcción masiva.",
-          "evidencia_imagenes": []
-        }
-      ],
+      "trabajos_pendientes": [],
+      "faltas_disciplinarias": [],
       "notas_rrhh": [
         {
           "fecha": "2026-12-15",
           "autor": "CynAkaAguilar",
           "tipo": "info",
-          "texto": "Protocolo de backups cumplido sin incidencias durante todo diciembre."
+          "texto": "Bienvenido al panel!"
         }
       ]
     },

@@ -76,11 +76,7 @@
           "asignado_por": "Dirección General",
           "etiquetas": ["template"],
           "contenido_md": "# Especificación Técnica\nNecesitamos pulir la secuencia animada del lobby principal con **todas las etiquetas soportadas**:\n\n### Checklist de entrega",
-          "imagenes": [
-            {
-              "url": "TEMPLATE",
-              "titulo": "TEMPLATE"
-            },
+          "imagenes": []
         {
           "id": "JOB-102",
           "titulo": "Publicar anuncio de betatest en Discord",

@@ -125,23 +125,23 @@
       "foto_perfil": "",
       "banner_url": "https://app.zyrisland.net/assets/backgrounds/render_006.png",
       "cargo_principal": "Co-Founder & Lead Builder",
-      "departamento": "Construcción & Eventos",
+      "departamento": "Construcción & Organizacion",
       "especialidades": ["Co-Founder", "Builder", "Organizador", "Betatester"],
       "estado_laboral": "Activo",
       "fecha_ingreso": "2025-02-04",
-      "horario_disponibilidad": "Martes a Domingo • 5:00 PM – 9:30 PM (CR)",
-      "zona_horaria": "America/Costa_Rica (UTC-6)",
+      "horario_disponibilidad": "Lunes a Viernes • 11:59 AM – 11:59 PM (ARG)",
+      "zona_horaria": "America/Argentina (UTC-3)",
       "tipo_acuerdo": "Equipo Fundador",
       "descripcion": "Co-Fundador de **ZyrAkaTV™**, responsable de la __organización__ y construcción principal de arenas y lobbies de *ZyrAkaTV*.",
       "estadisticas": {
         "tareas_completadas_total": 0,
         "puntualidad_pct": 100,
         "racha_semanas": 0,
-        "xp_staff": 10
+        "xp_staff": 0
       },
       "logros": [
         { "titulo": "Obrero Unico", "icono": "fas fa-cubes", "fecha": "2025-4" },
-        { "titulo": "Betatester Veterano", "icono": "fas fa-bug", "fecha": "2025-08" }
+        { "titulo": "Betatester Veterano", "icono": "fas fa-bug", "fecha": "2024-08" }
       ],
       "trabajos_pendientes": [],
       "faltas_disciplinarias": [],
@@ -150,7 +150,7 @@
           "fecha": "2026-12-15",
           "autor": "CynAkaAguilar",
           "tipo": "info",
-          "texto": "Bienvenido al panel!"
+          "texto": "Bienvenido al panel! **Todo al dia!**"
         }
       ]
     },

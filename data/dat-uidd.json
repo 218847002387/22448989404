@@ -3,24 +3,24 @@
   "cuentas": [
     {
       "uidd": "SYG1-20F6-AC45",
-      "password": "Cyn201030",
+      "password": "Cyn20103040",
       "nivel": "admin",
       "estado": "activo",
-      "nota_interna": "Fundadora / Lead Programmer"
+      "nota_interna": "Lead Programmer"
     },
     {
       "uidd": "2H71-2ICS-B0C2",
       "password": "8924665vv",
       "nivel": "staff",
       "estado": "activo",
-      "nota_interna": "Co-Founder / Lead Builder"
+      "nota_interna": "Lead Builder"
     },
     {
       "uidd": "SHX4-2B2C-2847",
-      "password": "cambia-esta-clave-ava",
+      "password": "25JpdeX2e2",
       "nivel": "staff",
-      "estado": "suspendido",
-      "nota_interna": "CUENTA NO ACTIVADA"
+      "estado": "activo",
+      "nota_interna": "Lead Artist"
     }
   ]
 }

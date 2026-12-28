@@ -48,7 +48,7 @@
       "especialidades": ["Fundadora", "Directora de Eventos", "Lead Developer", "Productora"],
       "estado_laboral": "Activo",
       "fecha_ingreso": "2021-4-16",
-      "horario_disponibilidad": "Lunes a Viernes • 4:00 PM – 9:00 PM (CR)",
+      "horario_disponibilidad": "Lunes a Domingo • 10:00 AM – 8:00 PM (CR)",
       "zona_horaria": "America/Costa_Rica (UTC-6)",
       "tipo_acuerdo": "Equipo Fundador",
       "descripcion": "Directora creativa y desarrolladora principal de **ZyrAkaTV™**. Encargada de la arquitectura web (`zyrisland.net`), *resource packs*, sistemas de eventos y producción general.",
@@ -59,9 +59,6 @@
         "xp_staff": 5000
       },
       "logros": [
-        { "titulo": "Arquitectura Web v3", "icono": "fas fa-code", "fecha": "2026-12" },
-        { "titulo": "Lanzamiento Portal Staff", "icono": "fas fa-shield-alt", "fecha": "2026-12" },
-        { "titulo": "Creadora de ZyrIsland", "icono": "fas fa-crown", "fecha": "2025-01" },
         { "titulo": "TEMPLATE", "icono": "fas fa-crown", "fecha": "2027-12" }
       ],
       "trabajos_pendientes": [
@@ -169,7 +166,7 @@
       "horario_disponibilidad": "no definido",
       "zona_horaria": "America/Costa_Rica (UTC-6)",
       "tipo_acuerdo": "Equipo Creativo",
-      "descripcion": "Artista principal del **ZyrIsland Team**. Responsable de la dirección estética, diseño visual y todo el arte del canal y servidor de Discord.",
+      "descripcion": "Artista e Directora de arte del **ZyrIsland Team**. Responsable de la dirección estética, diseño visual y todo el arte del canal y otras areas del **ZyrAkaTV**",
       "estadisticas": {
         "tareas_completadas_total": 0,
         "puntualidad_pct": 0,
@@ -183,19 +180,19 @@
       "trabajos_pendientes": [
         {
           "id": "JOB-301",
-          "titulo": "Iconos 64x64 para nuevos roles y minijuegos",
+          "titulo": "Miniatura de video de R.E.P.O. jugando con ElGanga",
           "categoria": "Arte",
           "prioridad": "alta",
-          "estado": "completado",
-          "fecha_asignacion": "2026-12-22",
-          "fecha_limite": "2027-01-02T23:59:00-06:00",
+          "estado": "pendiente",
+          "fecha_asignacion": "2026-12-20",
+          "fecha_limite": "2027-01-15T23:59:00-06:00",
           "asignado_por": "CynAkaAguilar",
-          "etiquetas": ["pixelart", "iconos", "ui"],
-          "contenido_md": "Diseñar el set inicial de **6 insignias** en estilo *Minecraft crisp* para los modos bloqueados de la web y el HUD.\n\n- Formato: `PNG` transparente `64x64` (y versión `256x256` para embeds)\n- Paleta base: `#cc1224`, `#070709`, `#ffffff` + acento propio de cada modo\n- Exportar **sin** compresión con pérdida\n\n-# Dudas rápidas en #arte-zyrisland con @CynAkaAguilar.",
+          "etiquetas": ["art", "thumbnail", "youtube"],
+          "contenido_md": "Se necesita un arte para la miniatura del proximo video.\n\n-# Dudas rápidas con @CynAkaAguilar.",
           "imagenes": [
             {
-              "url": "https://app.zyrisland.net/assets/backgrounds/render_001.png",
-              "titulo": "Estilo visual y contraste objetivo"
+              "url": "https://app.zyrisland.net/assets/jobs/job301.jpg",
+              "titulo": "Imagen de Inspiracion"
             }
           ]
         }
@@ -206,7 +203,7 @@
           "fecha": "2026-12-18",
           "autor": "Dirección General",
           "tipo": "reconocimiento",
-          "texto": "Los nuevos renders y paletas se ven impecables en desktop y móvil."
+          "texto": "Te hemos dado acceso anticipado a la pagina, para que puedas ver tus trabajos pendientes."
         }
       ]
     }

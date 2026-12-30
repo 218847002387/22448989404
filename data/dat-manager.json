@@ -174,8 +174,7 @@
         "xp_staff": 0
       },
       "logros": [
-        { "titulo": "Dirección Visual Oficial", "icono": "fas fa-palette", "fecha": "2026-10" },
-        { "titulo": "Pack de Emblemas ZyrIsland", "icono": "fas fa-star", "fecha": "2026-12" }
+        { "titulo": "Dirección Visual Oficial", "icono": "fas fa-palette", "fecha": "2026-10" }
       ],
       "trabajos_pendientes": [
         {

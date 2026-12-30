@@ -213,24 +213,6 @@
               "titulo": "Imagen de Inspiracion"
             }
           ]
-        },
-        {
-          "id": "JOB-303",
-          "titulo": "Miniatura de video de R.E.P.O. probando la Sunstone Valley Update parte 2",
-          "categoria": "Arte",
-          "prioridad": "baja",
-          "estado": "pendiente",
-          "fecha_asignacion": "2026-12-20",
-          "fecha_limite": "2027-02-5T23:59:00-06:00",
-          "asignado_por": "CynAkaAguilar",
-          "etiquetas": ["art", "thumbnail", "youtube"],
-          "contenido_md": "Se necesita un arte para la miniatura del proximo video.\n\n-# Dudas rápidas con @CynAkaAguilar.",
-          "imagenes": [
-            {
-              "url": "https://app.zyrisland.net/assets/jobs/job303.jpg",
-              "titulo": "Imagen de Inspiracion"
-            }
-          ]
         }
       ],
       "faltas_disciplinarias": [],

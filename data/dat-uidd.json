@@ -6,21 +6,28 @@
       "password": "Cyn20103040",
       "nivel": "admin",
       "estado": "activo",
-      "nota_interna": "Lead Programmer"
+      "nota_interna": "0-600-C"
     },
     {
       "uidd": "2H71-2ICS-B0C2",
       "password": "8924665vv",
       "nivel": "staff",
       "estado": "activo",
-      "nota_interna": "Lead Builder"
+      "nota_interna": "0-100-G"
     },
     {
       "uidd": "SHX4-2B2C-2847",
       "password": "25JpdeX2e2",
       "nivel": "staff",
       "estado": "activo",
-      "nota_interna": "Lead Artist"
+      "nota_interna": "0-300-A"
+    },
+    {
+      "uidd": "23OP-I902-S6H2",
+      "password": "02xRlshx4a",
+      "nivel": "staff",
+      "estado": "activo",
+      "nota_interna": "0-300-B"
     }
   ]
 }

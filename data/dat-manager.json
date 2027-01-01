@@ -254,6 +254,40 @@
           "texto": "Te hemos dado acceso anticipado a la pagina, para que puedas ver tus trabajos pendientes."
         }
       ]
+    },
+     {
+      "uidd": "23OP-I902-S6H2",
+      "nombre_usuario": "bunnie ♱ ˚⋆",
+      "alias_discord": "@mintchcos",
+      "minecraft_ign": "noname",
+      "foto_perfil": "",
+      "banner_url": "https://app.zyrisland.net/assets/backgrounds/render_006.png",
+      "cargo_principal": "Beta Tester",
+      "departamento": "Arte & Negocios",
+      "especialidades": ["Artista", "Betatester"],
+      "estado_laboral": "Activo",
+      "fecha_ingreso": "2027-01-01",
+      "horario_disponibilidad": "no definido",
+      "zona_horaria": "America/Lima (UTC-5)",
+      "tipo_acuerdo": "Empleado/a",
+      "descripcion": "Parte del ZyrAkaTV™",
+      "estadisticas": {
+        "tareas_completadas_total": 0,
+        "puntualidad_pct": 100,
+        "racha_semanas": 0,
+        "xp_staff": 0
+      },
+      "logros": [],
+      "trabajos_pendientes": [],
+      "faltas_disciplinarias": [],
+      "notas_rrhh": [
+        {
+          "fecha": "2026-12-15",
+          "autor": "CynAkaAguilar",
+          "tipo": "info",
+          "texto": "Bienvenido al panel! Todo esta al dia! Veras aqui cuando haya una noticia o aviso"
+        }
+      ]
     }
   ]
 }

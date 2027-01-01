@@ -212,6 +212,37 @@
               "titulo": "Imagen de Inspiracion"
             }
           ]
+        },
+        {
+          "id": "JOB-303",
+          "titulo": "Modelo de VTuber renderizado",
+          "categoria": "Arte",
+          "prioridad": "media",
+          "estado": "pendiente",
+          "fecha_asignacion": "2026-12-20",
+          "fecha_limite": "2027-02-01T23:59:00-06:00",
+          "asignado_por": "CynAkaAguilar",
+          "etiquetas": ["art", "vtuber", "model", "youtube"],
+          "contenido_md": "Se le pide que se termine el modelo de VTuber de @CynAkaAguilar para su uso en proximos videos.\n\n-# Dudas rápidas con @CynAkaAguilar.",
+          "imagenes": [
+            {
+              "url": "https://app.zyrisland.net/assets/jobs/job303.png",
+              "titulo": "Version Actual"
+            }
+          ]
+        },
+        {
+          "id": "JOB-304",
+          "titulo": "Paquete de Stickers CynAkaAgl",
+          "categoria": "Arte",
+          "prioridad": "media",
+          "estado": "pendiente",
+          "fecha_asignacion": "2026-12-20",
+          "fecha_limite": "2027-02-0T23:59:00-06:00",
+          "asignado_por": "CynAkaAguilar",
+          "etiquetas": ["art", "stickers", "icons", "youtube"],
+          "contenido_md": "Se le pide ir trabajando en el paquete de stickers de @CynAkaAguilar para su uso en proximos videos.\n\n-# Dudas rápidas con @CynAkaAguilar.",
+          "imagenes": []
         }
       ],
       "faltas_disciplinarias": [],
